@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Adventstürchen Filmabend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       GRUNDLAYOUT & FARBTHEME (Winternacht -> Wohnzimmer & Rio-Discokugel)
+       ========================================================================== */
+    :root {
+      --bg-top: #0f0a22;
+      --bg-mid: #1f1238;
+      --bg-bottom: #140b24;
+      --door-red-1: #961a2e;
+      --door-red-2: #4b0915;
+      --gold-light: #fbe7a8;
+      --gold-main: #d8b243;
+      --gold-dark: #8f6b16;
+      --jungle-pink: #ff4da6;
+      --jungle-violet: #9d4edd;
+      --warm-amber: #ffb84d;
+      --card-bg: rgba(27, 17, 44, 0.84);
+      --text-main: #faf6ef;
+      --text-muted: #d1c4df;
+      --youtube-red: #ff0033;
+      --youtube-red-hover: #e6002e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      line-height: 1.55;
+      transition: background 1.2s ease;
+    }
+
+    body.cozy-mode {
+      background: radial-gradient(circle at 50% 10%, #341748 0%, #1d0f32 52%, #10081c 100%);
+    }
+
+    /* ==========================================================================
+       HINTERGRUND-EFFEKTE (Schnee & Dschungel-Discokugel-Strahlen)
+       ========================================================================== */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 1.1s ease;
+    }
+
+    body.cozy-mode #snow-canvas {
+      opacity: 0.24;
+    }
+
+    .ambient-lights {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+      overflow: hidden;
+    }
+
+    body.cozy-mode .ambient-lights {
+      opacity: 1;
+    }
+
+    .ambient-beam {
+      position: absolute;
+      top: -10%;
+      width: 40vw;
+      height: 120vh;
+      transform-origin: top center;
+      filter: blur(30px);
+      opacity: 0.16;
+    }
+
+    .ambient-beam.b1 {
+      left: 6%;
+      background: linear-gradient(180deg, var(--jungle-pink), transparent 76%);
+      animation: ambientSweep 7.2s ease-in-out infinite alternate;
+    }
+
+    .ambient-beam.b2 {
+      right: 6%;
+      background: linear-gradient(180deg, var(--warm-amber), transparent 76%);
+      animation: ambientSweep 8.6s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes ambientSweep {
+      0% { transform: rotate(-20deg); }
+      100% { transform: rotate(20deg); }
+    }
+
+    /* ==========================================================================
+       1. STARTANSICHT: 3D-ADVENTSTÜRCHEN (OHNE NUMMER)
+       ========================================================================== */
+    #door-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      background: radial-gradient(circle at 50% 42%, rgba(216, 178, 67, 0.14), transparent 64%);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    #door-screen.fade-out {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+
+    .door-kicker {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+      text-align: center;
+      text-shadow: 0 0 14px rgba(251, 231, 168, 0.42);
+    }
+
+    .door-scene {
+      width: min(76vw, 286px);
+      aspect-ratio: 3 / 4;
+      perspective: 1150px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .door-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      padding: 10px;
+      background: linear-gradient(145deg, var(--gold-light), var(--gold-main), var(--gold-dark));
+      box-shadow:
+        0 24px 56px rgba(0, 0, 0, 0.68),
+        0 0 38px rgba(216, 178, 67, 0.28);
+    }
+
+    .door-inside {
+      position: absolute;
+      inset: 10px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 45%, #ff9e5e 0%, #632258 48%, #140b20 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.65);
+    }
+
+    .door-inside-glow {
+      font-size: 2.6rem;
+      animation: softPulse 1.8s ease-in-out infinite;
+    }
+
+    .door-leaf {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      background: linear-gradient(155deg, var(--door-red-1) 0%, var(--door-red-2) 100%);
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 1.2s cubic-bezier(0.24, 0.84, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 18px 24px;
+      border: 2px solid rgba(251, 231, 168, 0.58);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+
+    .door-leaf.open {
+      transform: rotateY(-120deg);
+    }
+
+    .door-leaf::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(251, 231, 168, 0.36);
+      pointer-events: none;
+    }
+
+    .door-flake {
+      position: absolute;
+      color: rgba(255, 248, 225, 0.32);
+      pointer-events: none;
+      user-select: none;
+    }
+    .door-flake.f1 { top: 22px; left: 22px; font-size: 0.9rem; }
+    .door-flake.f2 { top: 34px; right: 24px; font-size: 0.75rem; }
+    .door-flake.f3 { bottom: 58px; left: 26px; font-size: 0.8rem; }
+    .door-flake.f4 { bottom: 64px; right: 26px; font-size: 0.95rem; }
+
+    .door-knob {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff8dc, var(--gold-main) 60%, var(--gold-dark));
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .door-top-deco {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.92;
+    }
+
+    .star-badge {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 18px rgba(251, 231, 168, 0.52));
+      animation: starGlow 2.6s ease-in-out infinite;
+    }
+
+    .star-badge svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .star-heart {
+      position: relative;
+      z-index: 2;
+      font-size: 1.85rem;
+      color: #b8142a;
+      text-shadow: 0 1px 2px rgba(255, 250, 224, 0.75);
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .door-hint-below {
+      margin-top: 22px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      text-align: center;
+      letter-spacing: 0.01em;
+      padding: 0 16px;
+      animation: gentleFloat 2.4s ease-in-out infinite;
+    }
+
+    /* ==========================================================================
+       2. HAUPTANSICHT: 3 VERTIKALE KARTEN
+       ========================================================================== */
+    #main-content {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    #main-content.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* ==========================================================================
+       KARTE 1: ANIMIERTE 4-SZENEN-BÜHNE (Wohnzimmer & Rio)
+       ========================================================================== */
+    .stage-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(216, 178, 67, 0.42);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.55),
+        0 0 26px rgba(255, 77, 166, 0.14);
+    }
+
+    .stage-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 400 / 285;
+      background: #170e26;
+      overflow: hidden;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage-caption {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      background: rgba(15, 8, 24, 0.86);
+      border: 1px solid rgba(216, 178, 67, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 0.83rem;
+      font-weight: 600;
+      line-height: 1.38;
+      color: #fff6e8;
+      transition: opacity 0.3s ease;
+    }
+
+    .stage-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: rgba(20, 11, 32, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: width 0.25s ease, background-color 0.25s ease;
+      padding: 0;
+    }
+
+    .step-dot.active {
+      width: 24px;
+      background: linear-gradient(90deg, var(--jungle-pink), var(--gold-light));
+    }
+
+    .stage-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 231, 168, 0.44);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.95);
+    }
+
+    .ctrl-btn.primary {
+      background: linear-gradient(135deg, rgba(216, 178, 67, 0.28), rgba(255, 77, 166, 0.28));
+    }
+
+    /* ==========================================================================
+       SVG ANIMATIONEN FÜR DIE 4 SZENEN
+       ========================================================================== */
+    .stage-viewport.is-paused * {
+      animation-play-state: paused !important;
+      transition: none !important;
+    }
+
+    /* Szene 1: Gemütlicher Rauchkringel */
+    #smoke-group {
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+
+    .scene-2 #smoke-group,
+    .scene-3 #smoke-group,
+    .scene-4 #smoke-group {
+      opacity: 0.25;
+    }
+
+    .smoke-wisp-1 {
+      animation: smokeRise 3.2s ease-in-out infinite;
+    }
+    .smoke-wisp-2 {
+      animation: smokeRise 3.8s ease-in-out 1.1s infinite;
+    }
+    .smoke-ring {
+      animation: ringFloat 3.4s ease-out 0.6s infinite;
+    }
+
+    @keyframes smokeRise {
+      0% { transform: translateY(8px) scale(0.85); opacity: 0; }
+      30% { opacity: 0.85; }
+      80% { opacity: 0.55; }
+      100% { transform: translateY(-34px) translateX(6px) scale(1.15); opacity: 0; }
+    }
+
+    @keyframes ringFloat {
+      0% { transform: translateY(4px) scale(0.5); opacity: 0; }
+      25% { opacity: 0.9; }
+      100% { transform: translateY(-42px) scale(1.45); opacity: 0; }
+    }
+
+    /* Szene 2 & 3: Discokugel & Scheinwerfer */
+    #disco-system {
+      transform: translateY(-78px);
+      opacity: 0;
+      transition: transform 0.9s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .scene-2 #disco-system,
+    .scene-3 #disco-system {
+      transform: translateY(0px);
+      opacity: 1;
+    }
+
+    .disco-beam-1 {
+      transform-origin: 200px 44px;
+      animation: discoSweep1 3.6s ease-in-out infinite alternate;
+    }
+    .disco-beam-2 {
+      transform-origin: 200px 44px;
+      animation: discoSweep2 4.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes discoSweep1 {
+      0% { transform: rotate(-24deg); }
+      100% { transform: rotate(18deg); }
+    }
+    @keyframes discoSweep2 {
+      0% { transform: rotate(22deg); }
+      100% { transform: rotate(-16deg); }
+    }
+
+    /* TV-Inhalt: Zwei blaue Aras (Blu & Jewel) */
+    #tv-aras {
+      transition: transform 0.3s ease;
+    }
+
+    .ara-left {
+      transform-origin: 274px 128px;
+      animation: araBob 1.3s ease-in-out infinite;
+    }
+    .ara-right {
+      transform-origin: 306px 128px;
+      animation: araBob 1.3s ease-in-out 0.35s infinite;
+    }
+
+    @keyframes araBob {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-3px) rotate(3deg); }
+    }
+
+    /* TV Feder-Chaos in Szene 3 */
+    #tv-feather-chaos {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .scene-3 #tv-feather-chaos {
+      opacity: 1;
+    }
+
+    .scene-3 .ara-left {
+      animation: araScuffleL 0.32s ease-in-out infinite alternate;
+    }
+    .scene-3 .ara-right {
+      animation: araScuffleR 0.32s ease-in-out infinite alternate;
+    }
+
+    @keyframes araScuffleL {
+      0% { transform: translateX(0px) rotate(-8deg); }
+      100% { transform: translateX(8px) rotate(12deg); }
+    }
+    @keyframes araScuffleR {
+      0% { transform: translateX(0px) rotate(8deg); }
+      100% { transform: translateX(-8px) rotate(-12deg); }
+    }
+
+    .feather-1 { animation: featherSpin 1.4s ease-in-out infinite; }
+    .feather-2 { animation: featherSpin 1.7s ease-in-out 0.3s infinite reverse; }
+    .feather-3 { animation: featherSpin 1.5s ease-in-out 0.6s infinite; }
+
+    @keyframes featherSpin {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      50% { transform: translateY(-8px) rotate(180deg); opacity: 0.9; }
+      100% { transform: translateY(2px) rotate(360deg); opacity: 1; }
+    }
+
+    /* Couch-Figuren rücken in Szene 3 eng zusammen */
+    #couch-person-left,
+    #couch-person-right {
+      transition: transform 0.85s cubic-bezier(0.25, 0.9, 0.35, 1);
+    }
+
+    .scene-3 #couch-person-left {
+      transform: translateX(17px) rotate(4deg);
+    }
+
+    .scene-3 #couch-person-right {
+      transform: translateX(-17px) rotate(-4deg);
+    }
+
+    /* Herzen über der Couch in Szene 3 */
+    #couch-hearts {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .scene-3 #couch-hearts {
+      opacity: 1;
+    }
+
+    .heart-float-1 { animation: heartRise 2.2s ease-out infinite; }
+    .heart-float-2 { animation: heartRise 2.5s ease-out 0.6s infinite; }
+    .heart-float-3 { animation: heartRise 2.0s ease-out 1.2s infinite; }
+
+    @keyframes heartRise {
+      0% { transform: translateY(8px) scale(0.7); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translateY(-34px) scale(1.15); opacity: 0; }
+    }
+
+    /* Szene 4: Morgensonne & Anxiety-Schmunzeln */
+    #morning-overlay {
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .scene-4 #morning-overlay {
+      opacity: 1;
+    }
+
+    .sun-rays {
+      transform-origin: 64px 58px;
+      animation: sunSpin 14s linear infinite;
+    }
+
+    @keyframes sunSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    #anxiety-reaction {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.45s ease 0.25s, transform 0.45s ease 0.25s;
+    }
+
+    .scene-4 #anxiety-reaction {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .heartbeat-pulse {
+      transform-origin: 145px 124px;
+      animation: fastHeart 0.7s ease-in-out infinite;
+    }
+
+    @keyframes fastHeart {
+      0%, 100% { transform: scale(1); }
+      35% { transform: scale(1.26); }
+      70% { transform: scale(0.95); }
+    }
+
+    /* ==========================================================================
+       KARTE 2: PERSÖNLICHE BOTSCHAFT
+       ========================================================================== */
+    .message-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(216, 178, 67, 0.56);
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.45),
+        0 0 24px rgba(216, 178, 67, 0.12),
+        inset 0 0 22px rgba(251, 231, 168, 0.06);
+    }
+
+    .message-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 11px;
+      line-height: 1.4;
+    }
+
+    .message-body {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       KARTE 3: YOUTUBE FILMAUSSCHNITT
+       ========================================================================== */
+    .video-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(196, 167, 231, 0.32);
+      border-radius: 22px;
+      padding: 16px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+    }
+
+    .video-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0a0512;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .youtube-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      margin-top: 13px;
+      padding: 13px 16px;
+      border-radius: 999px;
+      background: var(--youtube-red);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.93rem;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(255, 0, 51, 0.34);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .youtube-btn:active {
+      transform: scale(0.98);
+      background: var(--youtube-red-hover);
+    }
+
+    .video-tip {
+      margin-top: 11px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Hilfsanimationen */
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes starGlow {
+      0%, 100% { filter: drop-shadow(0 0 14px rgba(251, 231, 168, 0.45)); }
+      50% { filter: drop-shadow(0 0 24px rgba(251, 231, 168, 0.8)); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Schneefall im Hintergrund -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sanfte Dschungel-Discokugel-Strahlen nach dem Öffnen -->
+  <div class="ambient-lights" aria-hidden="true">
+    <div class="ambient-beam b1"></div>
+    <div class="ambient-beam b2"></div>
+  </div>
+
+  <!-- ========================================================================
+       1. STARTANSICHT: 3D-ADVENTSTÜRCHEN (OHNE NUMMER)
+       ======================================================================== -->
+  <section id="door-screen" aria-label="Digitales Adventstürchen">
+    <div class="door-kicker">✨ Für dich im Advent ✨</div>
+
+    <div class="door-scene" id="door-trigger" role="button" tabindex="0" aria-label="Adventstürchen öffnen">
+      <div class="door-frame">
+        <div class="door-inside">
+          <div class="door-inside-glow">🦜</div>
+        </div>
+
+        <div class="door-leaf" id="door-leaf">
+          <span class="door-flake f1" aria-hidden="true">❄</span>
+          <span class="door-flake f2" aria-hidden="true">✦</span>
+          <span class="door-flake f3" aria-hidden="true">✦</span>
+          <span class="door-flake f4" aria-hidden="true">❄</span>
+
+          <div class="door-top-deco">Adventstürchen</div>
+
+          <div class="star-badge">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff7d1" />
+                  <stop offset="55%" stop-color="#e3bc4b" />
+                  <stop offset="100%" stop-color="#a87d1c" />
+                </linearGradient>
+              </defs>
+              <polygon
+                points="60,6 75,40 112,44 84,68 92,106 60,87 28,106 36,68 8,44 45,40"
+                fill="url(#starGrad)"
+                stroke="#fff9e2"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="star-heart" aria-hidden="true">♥</span>
+          </div>
+
+          <div style="height: 12px;"></div>
+          <div class="door-knob"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="door-hint-below">Tippe auf das Türchen, um eine Erinnerung zu öffnen...</p>
+  </section>
+
+  <!-- ========================================================================
+       2. HAUPTANSICHT: 3 VERTIKALE KARTEN
+       ======================================================================== -->
+  <main id="main-content" aria-hidden="true">
+    <!-- KARTE 1: Animierte 4-Szenen-Bühne -->
+    <section class="stage-card" aria-label="Animierte Erinnerung an den Filmabend">
+      <div class="stage-viewport scene-1" id="stage-viewport">
+        <svg class="stage-svg" viewBox="0 0 400 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Filmabend in Juttas und Bernds Wohnung">
+          <defs>
+            <linearGradient id="wallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1e1233" />
+              <stop offset="100%" stop-color="#2a173d" />
+            </linearGradient>
+
+            <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#190e26" />
+              <stop offset="100%" stop-color="#0d0716" />
+            </linearGradient>
+
+            <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffb84d" stop-opacity="0.45" />
+              <stop offset="70%" stop-color="#ff8c42" stop-opacity="0.12" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+            </radialGradient>
+
+            <linearGradient id="tvScreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2b124c" />
+              <stop offset="50%" stop-color="#6b1d6e" />
+              <stop offset="100%" stop-color="#1e3c72" />
+            </linearGradient>
+
+            <linearGradient id="discoBeamPink" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ff4da6" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#ff4da6" stop-opacity="0" />
+            </linearGradient>
+
+            <linearGradient id="discoBeamCyan" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#4cc9f0" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#4cc9f0" stop-opacity="0" />
+            </linearGradient>
+
+            <linearGradient id="morningWash" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffbe55" stop-opacity="0.32" />
+              <stop offset="60%" stop-color="#ff758f" stop-opacity="0.12" />
+              <stop offset="100%" stop-color="#1e1233" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          <!-- Wohnzimmer-Wand & Boden -->
+          <rect x="0" y="0" width="400" height="214" fill="url(#wallGrad)" />
+          <rect x="0" y="214" width="400" height="71" fill="url(#floorGrad)" />
+
+          <!-- Warmes Kerzen-/Stehlampenlicht links -->
+          <circle cx="44" cy="118" r="64" fill="url(#lampGlow)" />
+          <line x1="36" y1="126" x2="36" y2="216" stroke="#4a315c" stroke-width="4" stroke-linecap="round" />
+          <polygon points="22,126 50,126 44,104 28,104" fill="#ffb84d" stroke="#ffe5b4" stroke-width="1" />
+
+          <!-- Kleines Regal & Pflanze rechts für Wohnzimmer-Vibe -->
+          <rect x="336" y="64" width="46" height="5" rx="2" fill="#472d59" />
+          <circle cx="352" cy="54" r="9" fill="#2d6a4f" />
+          <circle cx="364" cy="56" r="7" fill="#40916c" />
+          <rect x="349" y="57" width="16" height="7" rx="2" fill="#b56576" />
+
+          <!-- FERNSEHER AUF SIDEBOARD (rechts) -->
+          <g id="tv-unit">
+            <!-- Sideboard -->
+            <rect x="242" y="168" width="96" height="46" rx="6" fill="#321e47" stroke="#533570" stroke-width="1.5" />
+            <!-- TV Standfuß -->
+            <rect x="284" y="156" width="12" height="12" fill="#181024" />
+            <rect x="272" y="165" width="36" height="4" rx="2" fill="#251836" />
+            <!-- TV Rahmen -->
+            <rect x="246" y="96" width="88" height="60" rx="7" fill="#120b1c" stroke="#6c4b8c" stroke-width="2" />
+            <!-- TV Bildschirm -->
+            <rect x="251" y="101" width="78" height="50" rx="4" fill="url(#tvScreenGrad)" />
+
+            <!-- Zwei blaue Aras (Blu & Jewel) im TV -->
+            <g id="tv-aras">
+              <!-- Blu (links) -->
+              <g class="ara-left">
+                <ellipse cx="274" cy="133" rx="7" ry="11" fill="#38bdf8" />
+                <circle cx="274" cy="121" r="6.5" fill="#38bdf8" />
+                <path d="M270,116 Q274,111 279,116" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="276" cy="120" r="2.2" fill="#ffffff" />
+                <circle cx="276.6" cy="120" r="1" fill="#0f172a" />
+                <polygon points="279,120 284,122 279,124" fill="#1e293b" />
+              </g>
+
+              <!-- Jewel (rechts) -->
+              <g class="ara-right">
+                <ellipse cx="306" cy="133" rx="7" ry="11" fill="#60a5fa" />
+                <circle cx="306" cy="121" r="6.5" fill="#60a5fa" />
+                <path d="M301,116 Q306,111 310,116" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="304" cy="120" r="2.2" fill="#ffffff" />
+                <circle cx="303.4" cy="120" r="1" fill="#0f172a" />
+                <polygon points="301,120 296,122 301,124" fill="#1e293b" />
+              </g>
+            </g>
+
+            <!-- Feder-Chaos im TV in Szene 3 -->
+            <g id="tv-feather-chaos">
+              <ellipse class="feather-1" cx="288" cy="114" rx="4" ry="1.8" fill="#7dd3fc" />
+              <ellipse class="feather-2" cx="292" cy="128" rx="4.5" ry="2" fill="#38bdf8" />
+              <ellipse class="feather-3" cx="285" cy="138" rx="3.5" ry="1.6" fill="#bae6fd" />
+              <text x="290" y="123" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">✦</text>
+            </g>
+          </g>
+
+          <!-- DISCOKUGEL & SCHEINWERFER (Szene 2 & 3) -->
+          <g id="disco-system">
+            <polygon class="disco-beam-1" points="196,44 204,44 275,245 125,245" fill="url(#discoBeamPink)" />
+            <polygon class="disco-beam-2" points="196,44 204,44 260,245 140,245" fill="url(#discoBeamCyan)" />
+            <line x1="200" y1="0" x2="200" y2="30" stroke="#e2d4f0" stroke-width="1.5" />
+            <circle cx="200" cy="42" r="14" fill="#cbd5e1" stroke="#ffffff" stroke-width="1.2" />
+            <path d="M186,42 H214 M200,28 V56 M190,32 L210,52 M210,32 L190,52" stroke="#64748b" stroke-width="0.9" />
+            <circle cx="195" cy="37" r="2.2" fill="#ffffff" />
+            <circle cx="205" cy="46" r="1.8" fill="#ff75b5" />
+          </g>
+
+          <!-- MORGENSONNE-SCHIMMER (Szene 4) -->
+          <g id="morning-overlay">
+            <rect x="0" y="0" width="400" height="225" fill="url(#morningWash)" />
+            <g class="sun-rays" stroke="#ffd166" stroke-width="2" stroke-linecap="round">
+              <line x1="64" y1="30" x2="64" y2="38" />
+              <line x1="64" y1="78" x2="64" y2="86" />
+              <line x1="36" y1="58" x2="44" y2="58" />
+              <line x1="84" y1="58" x2="92" y2="58" />
+              <line x1="44" y1="38" x2="50" y2="44" />
+              <line x1="78" y1="72" x2="84" y2="78" />
+              <line x1="84" y1="38" x2="78" y2="44" />
+              <line x1="50" y1="72" x2="44" y2="78" />
+            </g>
+            <circle cx="64" cy="58" r="15" fill="#ffd166" stroke="#fff3b0" stroke-width="2" />
+          </g>
+
+          <!-- WOHNZIMMER-COUCH & BEIDE FIGUREN (links/Mitte) -->
+          <g id="couch-scene">
+            <!-- Couch Rückenlehne -->
+            <rect x="64" y="142" width="144" height="52" rx="14" fill="#4a2559" stroke="#6d3b82" stroke-width="1.5" />
+
+            <!-- Linke Figur (Er) -->
+            <g id="couch-person-left">
+              <rect x="92" y="150" width="24" height="36" rx="8" fill="#3b82f6" />
+              <circle cx="104" cy="136" r="11.5" fill="#f2c49e" />
+              <path d="M93,133 Q104,119 115,133 Z" fill="#2b1e16" />
+              <circle cx="101" cy="136" r="1.4" fill="#1e1622" />
+              <circle cx="108" cy="136" r="1.4" fill="#1e1622" />
+              <path d="M101,141 Q105,144 109,141" fill="none" stroke="#613328" stroke-width="1.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Rechte Figur (Sie) -->
+            <g id="couch-person-right">
+              <ellipse cx="164" cy="140" rx="15" ry="17" fill="#542914" />
+              <rect x="152" y="150" width="24" height="36" rx="8" fill="#ec4899" />
+              <circle cx="164" cy="136" r="11.5" fill="#f7d1b2" />
+              <path d="M152,133 A12,12 0 0,1 176,133 Q164,128 152,133 Z" fill="#633017" />
+              <circle cx="160" cy="136" r="1.4" fill="#1e1622" />
+              <circle cx="167" cy="136" r="1.4" fill="#1e1622" />
+              <path d="M160,141 Q164,144 168,141" fill="none" stroke="#9d174d" stroke-width="1.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Couch Sitzfläche & Armlehnen -->
+            <rect x="68" y="178" width="136" height="24" rx="9" fill="#5e3070" />
+            <rect x="56" y="160" width="18" height="44" rx="8" fill="#6d3b82" />
+            <rect x="198" y="160" width="18" height="44" rx="8" fill="#6d3b82" />
+            <!-- Couchfüße -->
+            <rect x="70" y="204" width="8" height="10" rx="2" fill="#23122e" />
+            <rect x="194" y="204" width="8" height="10" rx="2" fill="#23122e" />
+
+            <!-- Rauchkringel in Szene 1 -->
+            <g id="smoke-group">
+              <path class="smoke-wisp-1" d="M114,132 Q119,122 113,112 T117,92" fill="none" stroke="#e2d9f3" stroke-width="2" stroke-linecap="round" />
+              <path class="smoke-wisp-2" d="M121,128 Q126,118 120,108 T124,88" fill="none" stroke="#cbbbe8" stroke-width="1.6" stroke-linecap="round" />
+              <ellipse class="smoke-ring" cx="122" cy="108" rx="9" ry="4.5" fill="none" stroke="#f3ecff" stroke-width="1.8" />
+            </g>
+
+            <!-- Aufsteigende Herzen in Szene 3 -->
+            <g id="couch-hearts" fill="#ff4da6">
+              <text class="heart-float-1" x="122" y="116" font-size="15">♥</text>
+              <text class="heart-float-2" x="136" y="106" font-size="18" fill="#ff85c0">♥</text>
+              <text class="heart-float-3" x="148" y="118" font-size="14" fill="#ffd166">♥</text>
+            </g>
+
+            <!-- Morgen-Reaktion (Herzklopfen & Schmunzeln) in Szene 4 -->
+            <g id="anxiety-reaction">
+              <rect x="92" y="76" width="128" height="32" rx="14" fill="#fff8eb" stroke="#ffb84d" stroke-width="1.6" />
+              <polygon points="116,107 124,107 112,117" fill="#fff8eb" />
+              <text x="156" y="96" text-anchor="middle" fill="#281326" font-size="11" font-weight="800">Uff, Herzklopfen! 😅</text>
+              <text class="heartbeat-pulse" x="145" y="124" text-anchor="middle" fill="#ff3b6b" font-size="16">💓</text>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Szenen-Untertitel -->
+        <div class="stage-caption" id="stage-caption">Eigentlich wollte ich ja nur gemütlich einen rauchen...</div>
+      </div>
+
+      <!-- Schritt-Indikatoren & Buttons -->
+      <div class="stage-controls">
+        <div class="step-dots" aria-label="Szenen-Auswahl">
+          <button type="button" class="step-dot active" data-scene="1" aria-label="Szene 1"></button>
+          <button type="button" class="step-dot" data-scene="2" aria-label="Szene 2"></button>
+          <button type="button" class="step-dot" data-scene="3" aria-label="Szene 3"></button>
+          <button type="button" class="step-dot" data-scene="4" aria-label="Szene 4"></button>
+        </div>
+
+        <div class="stage-buttons">
+          <button type="button" class="ctrl-btn" id="pause-btn">Pause</button>
+          <button type="button" class="ctrl-btn primary" id="replay-btn">Nochmal ansehen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KARTE 2: Persönliche Botschaft -->
+    <section class="message-card" aria-label="Persönliche Botschaft">
+      <h2 class="message-title">Weißt du noch? Filmabend in Juttas und Bernds Wohnung...</h2>
+      <p class="message-body">
+        Eigentlich wollte ich an dem Abend ja nur endlich mal kiffen. Stattdessen haben wir bei unserem zweiten Treffen 'Rio' geschaut und auch wenn es bei uns weniger handgreiflich zuging als bei Blu und Jewel, war es mindestens genauso heiß (und das ganz ohne Lionel). Auch wenn mich am nächsten Morgen die Anxiety komplett fertig gemacht hat: Dieser Abend mit dir war unvergesslich. Ich liebe dich!
+      </p>
+    </section>
+
+    <!-- KARTE 3: YouTube Filmausschnitt -->
+    <section class="video-card" aria-label="Filmausschnitt auf YouTube">
+      <div class="video-header">
+        <span>🎬</span>
+        <span>Blu &amp; Lionel Richie (aus „Rio“)</span>
+      </div>
+
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/1FQX01bvIZk"
+          title="Blu und Lionel Richie Filmausschnitt aus Rio"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+
+      <a
+        class="youtube-btn"
+        href="https://youtu.be/1FQX01bvIZk?si=d8aKjG0NAMq-pJXP"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+        Clip direkt in YouTube öffnen
+      </a>
+
+      <p class="video-tip">
+        Falls das Video hier nicht direkt abspielt, öffne den Clip einfach direkt in YouTube.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         1. SCHNEEFALL-ANIMATION (Canvas)
+         ====================================================================== */
+      const snowCanvas = document.getElementById("snow-canvas");
+      const snowCtx = snowCanvas.getContext("2d");
+      let flakes = [];
+
+      function setupSnow() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        snowCanvas.width = window.innerWidth * dpr;
+        snowCanvas.height = window.innerHeight * dpr;
+        snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(68, Math.floor(window.innerWidth / 7));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: 1.1 + Math.random() * 2.6,
+          vy: 0.45 + Math.random() * 1.1,
+          vx: (Math.random() - 0.5) * 0.5,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.35 + Math.random() * 0.55
+        }));
+      }
+
+      function renderSnow() {
+        snowCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.y += f.vy;
+          f.phase += 0.015;
+          f.x += Math.sin(f.phase) * 0.4 + f.vx;
+
+          if (f.y > window.innerHeight + 6) {
+            f.y = -6;
+            f.x = Math.random() * window.innerWidth;
+          }
+          if (f.x > window.innerWidth + 6) f.x = -6;
+          if (f.x < -6) f.x = window.innerWidth + 6;
+
+          snowCtx.beginPath();
+          snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          snowCtx.fillStyle = "rgba(255, 250, 240, " + f.alpha + ")";
+          snowCtx.fill();
+        }
+        requestAnimationFrame(renderSnow);
+      }
+
+      /* ======================================================================
+         2. STEUERUNG DER 4-TEILIGEN SVG/CSS-SZENE
+         ====================================================================== */
+      const stageViewport = document.getElementById("stage-viewport");
+      const stageCaption = document.getElementById("stage-caption");
+      const stepDots = Array.from(document.querySelectorAll(".step-dot"));
+      const pauseBtn = document.getElementById("pause-btn");
+      const replayBtn = document.getElementById("replay-btn");
+
+      const SCENE_DURATION = 4200;
+      const captions = {
+        1: "Eigentlich wollte ich ja nur gemütlich einen rauchen...",
+        2: "...doch dann lief auf einmal 'Rio' und diese Lionel-Richie-Szene kam!",
+        3: "Bei uns ging es zwar weniger handgreiflich zu, aber mindestens genauso heiß, ganz ohne Lionel.",
+        4: "Okay, am nächsten Morgen hat mich die Anxiety kurz komplett fertig gemacht... aber für dich hat es sich zu 100 % gelohnt!"
+      };
+
+      let currentScene = 1;
+      let isPaused = false;
+      let sceneTimer = null;
+
+      function applyScene(sceneNum) {
+        currentScene = sceneNum;
+        stageViewport.classList.remove("scene-1", "scene-2", "scene-3", "scene-4");
+        void stageViewport.offsetWidth;
+        stageViewport.classList.add("scene-" + sceneNum);
+
+        if (stageCaption) {
+          stageCaption.textContent = captions[sceneNum] || "";
+        }
+
+        stepDots.forEach((dot) => {
+          const dotScene = Number(dot.getAttribute("data-scene"));
+          dot.classList.toggle("active", dotScene === sceneNum);
+        });
+      }
+
+      function scheduleNextScene() {
+        clearTimeout(sceneTimer);
+        if (isPaused || currentScene >= 4) return;
+        sceneTimer = setTimeout(() => {
+          if (!isPaused && currentScene < 4) {
+            applyScene(currentScene + 1);
+            scheduleNextScene();
+          }
+        }, SCENE_DURATION);
+      }
+
+      function startStoryFromBeginning() {
+        isPaused = false;
+        stageViewport.classList.remove("is-paused");
+        pauseBtn.textContent = "Pause";
+        applyScene(1);
+        scheduleNextScene();
+      }
+
+      pauseBtn.addEventListener("click", () => {
+        isPaused = !isPaused;
+        stageViewport.classList.toggle("is-paused", isPaused);
+        pauseBtn.textContent = isPaused ? "Weiter" : "Pause";
+        if (isPaused) {
+          clearTimeout(sceneTimer);
+        } else {
+          if (currentScene >= 4) {
+            applyScene(1);
+          }
+          scheduleNextScene();
+        }
+      });
+
+      replayBtn.addEventListener("click", startStoryFromBeginning);
+
+      stepDots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const targetScene = Number(dot.getAttribute("data-scene"));
+          applyScene(targetScene);
+          if (!isPaused) {
+            scheduleNextScene();
+          }
+        });
+      });
+
+      /* ======================================================================
+         3. TÜRCHEN-ÖFFNUNG & INITIALISIERUNG
+         ====================================================================== */
+      const doorTrigger = document.getElementById("door-trigger");
+      const doorLeaf = document.getElementById("door-leaf");
+      const doorScreen = document.getElementById("door-screen");
+      const mainContent = document.getElementById("main-content");
+      let doorOpened = false;
+
+      function openDoor() {
+        if (doorOpened) return;
+        doorOpened = true;
+
+        doorLeaf.classList.add("open");
+        document.body.classList.add("cozy-mode");
+
+        setTimeout(() => {
+          doorScreen.classList.add("fade-out");
+          mainContent.classList.add("visible");
+          mainContent.setAttribute("aria-hidden", "false");
+          startStoryFromBeginning();
+        }, 760);
+
+        setTimeout(() => {
+          doorScreen.style.display = "none";
+        }, 1650);
+      }
+
+      doorTrigger.addEventListener("click", openDoor);
+      doorTrigger.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openDoor();
+        }
+      });
+
+      window.addEventListener("resize", setupSnow);
+
+      window.onload = function () {
+        setupSnow();
+        renderSnow();
+      };
+    })();
+  </script>
+</body>
+</html>
