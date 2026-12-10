@@ -6,7 +6,7 @@
   <title>Adventstürchen Alte Kantine</title>
   <style>
     /* ==========================================================================
-       GRUNDLAYOUT & FARBTHEME (Winternacht -> Berliner Club-Vibe)
+       GRUNDLAYOUT & FARBTHEME (Winternacht zu Berliner Club-Vibe)
        ========================================================================== */
     :root {
       --bg-top: #120824;
@@ -21,7 +21,7 @@
       --club-pink: #ff4da6;
       --club-amber: #ffb84d;
       --club-cyan: #4cc9f0;
-      --card-bg: rgba(29, 17, 46, 0.82);
+      --card-bg: rgba(29, 17, 46, 0.84);
       --text-main: #faf6ef;
       --text-muted: #d1c4df;
       --spotify-green: #1DB954;
@@ -64,7 +64,7 @@
     }
 
     body.club-mode #snow-canvas {
-      opacity: 0.22;
+      opacity: 0.24;
     }
 
     .club-ambient {
@@ -109,7 +109,7 @@
     }
 
     /* ==========================================================================
-       1. STARTANSICHT: 3D-ADVENTSTÜRCHEN
+       1. STARTANSICHT: 3D-ADVENTSTÜRCHEN (OHNE NUMMER)
        ========================================================================== */
     #door-screen {
       position: fixed;
@@ -131,9 +131,9 @@
     }
 
     .door-kicker {
-      font-size: 0.82rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       color: var(--gold-light);
       margin-bottom: 20px;
       text-align: center;
@@ -208,10 +208,9 @@
       pointer-events: none;
     }
 
-    /* Dezente Schneeflocken auf dem Türchen */
     .door-flake {
       position: absolute;
-      color: rgba(255, 248, 225, 0.32);
+      color: rgba(255, 248, 225, 0.34);
       pointer-events: none;
       user-select: none;
     }
@@ -234,13 +233,14 @@
 
     .door-top-deco {
       font-size: 0.78rem;
+      font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold-light);
       opacity: 0.92;
     }
 
-    /* Leuchtender goldener Stern mit kleinem rotem Herz */
+    /* Leuchtender goldener Stern mit kleinem Herz */
     .star-badge {
       position: relative;
       width: 152px;
@@ -271,7 +271,7 @@
 
     .door-hint-below {
       margin-top: 22px;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 500;
       color: var(--gold-light);
       text-align: center;
@@ -280,15 +280,15 @@
     }
 
     /* ==========================================================================
-       2. HAUPTANSICHT: 3 VERTIKALE KARTEN
+       2. HAUPTANSICHT: 4 VERTIKAL GESTAPELTE KARTEN
        ========================================================================== */
     #main-content {
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 480px;
+      max-width: 460px;
       margin: 0 auto;
-      padding: 20px 16px 40px;
+      padding: 20px 14px 44px;
       opacity: 0;
       transform: translateY(20px);
       pointer-events: none;
@@ -302,7 +302,7 @@
     }
 
     /* ==========================================================================
-       KARTE 1: ANIMIERTE 4-SZENEN-BÜHNE ("Alte Kantine")
+       KARTE 1: ANIMIERTE SVG-BÜHNE ("ALTE KANTINE")
        ========================================================================== */
     .stage-card {
       background: var(--card-bg);
@@ -334,14 +334,14 @@
       left: 12px;
       right: 12px;
       bottom: 10px;
-      background: rgba(15, 8, 24, 0.84);
-      border: 1px solid rgba(216, 178, 67, 0.26);
+      background: rgba(15, 8, 24, 0.86);
+      border: 1px solid rgba(216, 178, 67, 0.28);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-radius: 12px;
       padding: 8px 12px;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: #fff6e8;
       transition: opacity 0.3s ease;
@@ -389,7 +389,7 @@
       padding: 7px 13px;
       border-radius: 999px;
       border: 1px solid rgba(251, 231, 168, 0.44);
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--gold-light);
       font-size: 0.78rem;
       font-weight: 600;
@@ -402,7 +402,9 @@
     }
 
     .ctrl-btn.primary {
-      background: linear-gradient(135deg, rgba(216, 178, 67, 0.28), rgba(255, 77, 166, 0.28));
+      background: linear-gradient(135deg, #e83e8c, #8e2de2);
+      border-color: rgba(255, 180, 220, 0.5);
+      color: #ffffff;
     }
 
     /* ==========================================================================
@@ -491,7 +493,6 @@
       50% { transform: rotate(-18deg); }
     }
 
-    /* In Szene 3: coole Abwink-Handbewegung */
     .scene-3 #woman-arm-left {
       animation: armDismiss 0.45s ease-in-out infinite alternate;
     }
@@ -501,7 +502,6 @@
       100% { transform: rotate(74deg); }
     }
 
-    /* Coole Sonnenbrille & Glitzer in Szene 3 */
     #woman-shades, #woman-sparkles {
       opacity: 0;
       transform-origin: 200px 124px;
@@ -515,7 +515,6 @@
       transform: scale(1);
     }
 
-    /* Der Typ: Position & Haltung je nach Szene */
     #guy-wrapper {
       transform: translateX(-145px);
       opacity: 0;
@@ -538,7 +537,6 @@
       100% { transform: translateX(-155px) translateY(10px); opacity: 0; }
     }
 
-    /* Sprechblase des Typen in Szene 2 */
     #guy-flirt-bubble {
       opacity: 0;
       transform-origin: 112px 98px;
@@ -557,7 +555,6 @@
     .scene-3 #guy-mouth-smirk { opacity: 0; }
     .scene-3 #guy-mouth-sad { opacity: 1; }
 
-    /* Sprechblase "Nö, danke." in Szene 3 */
     #woman-nope-bubble {
       opacity: 0;
       transform-origin: 162px 104px;
@@ -570,7 +567,6 @@
       transform: scale(1);
     }
 
-    /* Sprechblase "Man, ist die cool! ❤️" in Szene 4 */
     #cool-bubble {
       opacity: 0;
       transform-origin: 295px 96px;
@@ -588,7 +584,7 @@
        ========================================================================== */
     .message-card {
       background: var(--card-bg);
-      border: 1px solid rgba(216, 178, 67, 0.56);
+      border: 1px solid rgba(216, 178, 67, 0.58);
       border-radius: 22px;
       padding: 20px 18px;
       margin-bottom: 18px;
@@ -624,13 +620,14 @@
     }
 
     /* ==========================================================================
-       KARTE 3: SPOTIFY PLAYER
+       KARTE 3: ERSTER SPOTIFY-PLAYER ('Alles aus Liebe')
        ========================================================================== */
     .spotify-card {
       background: var(--card-bg);
       border: 1px solid rgba(196, 167, 231, 0.3);
       border-radius: 22px;
       padding: 16px;
+      margin-bottom: 18px;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
@@ -668,6 +665,37 @@
       text-align: center;
     }
 
+    /* ==========================================================================
+       KARTE 4: EXTRA-FELD MIT SCHWARZEM HUMOR & ZWEITEM SPOTIFY-PLAYER
+       ========================================================================== */
+    .ps-card {
+      background: linear-gradient(160deg, rgba(35, 18, 52, 0.9), rgba(26, 14, 41, 0.92));
+      border: 1px solid rgba(255, 120, 175, 0.45);
+      border-radius: 22px;
+      padding: 20px 16px 16px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.48),
+        0 0 24px rgba(255, 77, 166, 0.14),
+        inset 0 0 18px rgba(251, 231, 168, 0.06);
+    }
+
+    .ps-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .ps-text {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      line-height: 1.62;
+      margin-bottom: 16px;
+    }
+
     /* Hilfsanimationen */
     @keyframes softPulse {
       0%, 100% { transform: scale(1); opacity: 0.85; }
@@ -696,10 +724,10 @@
   </div>
 
   <!-- ========================================================================
-       1. STARTANSICHT: 3D-ADVENTSTÜRCHEN
+       1. STARTANSICHT: 3D-ADVENTSTÜRCHEN (OHNE NUMMER)
        ======================================================================== -->
   <section id="door-screen" aria-label="Digitales Adventstürchen">
-    <div class="door-kicker">✨ Für dich im Advent ✨</div>
+    <div class="door-kicker">Ein kleines Türchen für dich</div>
 
     <div class="door-scene" id="door-trigger" role="button" tabindex="0" aria-label="Adventstürchen öffnen">
       <div class="door-frame">
@@ -713,7 +741,7 @@
           <span class="door-flake f3" aria-hidden="true">✦</span>
           <span class="door-flake f4" aria-hidden="true">❄</span>
 
-          <div class="door-top-deco">Adventstürchen</div>
+          <div class="door-top-deco">Für dich</div>
 
           <div class="star-badge">
             <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -741,11 +769,11 @@
       </div>
     </div>
 
-    <p class="door-hint-below">Tippe auf das Türchen zum Öffnen</p>
+    <p class="door-hint-below">Tippe zum Öffnen</p>
   </section>
 
   <!-- ========================================================================
-       2. HAUPTANSICHT: 3 VERTIKALE KARTEN
+       2. HAUPTANSICHT: 4 VERTIKAL GESTAPELTE KARTEN
        ======================================================================== -->
   <main id="main-content" aria-hidden="true">
     <!-- KARTE 1: Animierte 4-Szenen-Bühne -->
@@ -753,7 +781,7 @@
       <div class="stage-viewport scene-1" id="stage-viewport">
         <svg class="stage-svg" viewBox="0 0 400 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Szene auf der Tanzfläche der Alten Kantine">
           <defs>
-            <!-- Dunkles Backsteinmuster -->
+            <!-- Dunkle Ziegelwand -->
             <pattern id="brickPattern" width="36" height="18" patternUnits="userSpaceOnUse">
               <rect width="36" height="18" fill="#1e1024" />
               <path d="M0 0 H36 M0 9 H36 M18 0 V9 M0 9 V18 M36 9 V18" stroke="#110716" stroke-width="1.4" />
@@ -791,17 +819,17 @@
             </linearGradient>
           </defs>
 
-          <!-- Backsteinwand & Tanzfläche -->
+          <!-- Ziegelwand & Tanzfläche -->
           <rect x="0" y="0" width="400" height="206" fill="url(#brickPattern)" />
           <rect x="0" y="206" width="400" height="79" fill="url(#floorGrad)" />
 
-          <!-- Neon-Schild an der Wand oben -->
+          <!-- Pink-rotes Neonschild "ALTE KANTINE" -->
           <g>
-            <rect x="130" y="14" width="140" height="28" rx="7" fill="#14081c" stroke="#ff4da6" stroke-width="2" />
-            <text x="200" y="32" text-anchor="middle" fill="#ffe6f3" font-size="12" font-weight="800" letter-spacing="1.5">ALTE KANTINE</text>
+            <rect x="130" y="14" width="140" height="28" rx="7" fill="#14081c" stroke="#ff2a70" stroke-width="2.2" />
+            <text x="200" y="32" text-anchor="middle" fill="#ffe6f0" font-size="12" font-weight="800" letter-spacing="1.5">ALTE KANTINE</text>
           </g>
 
-          <!-- Lichtkegel aus der Decke -->
+          <!-- Bewegte Scheinwerferkegel -->
           <polygon class="beam-1" points="196,44 204,44 282,265 124,265" fill="url(#beamPink)" />
           <polygon class="beam-2" points="196,44 204,44 270,265 134,265" fill="url(#beamViolet)" />
           <polygon class="beam-3" points="196,44 204,44 252,265 148,265" fill="url(#beamGold)" />
@@ -816,50 +844,39 @@
 
           <!-- DER TYP (Szene 2 & 3) -->
           <g id="guy-wrapper">
-            <!-- Sprechblase "Hey, tanzen wir?" in Szene 2 -->
             <g id="guy-flirt-bubble">
               <rect x="54" y="72" width="114" height="28" rx="13" fill="#fffaf0" stroke="#e0aaff" stroke-width="1.4" />
               <polygon points="110,99 118,99 115,108" fill="#fffaf0" />
               <text x="111" y="90" text-anchor="middle" fill="#231426" font-size="11" font-weight="700">Hey, tanzen wir?</text>
             </g>
 
-            <!-- Figur Typ -->
             <ellipse cx="122" cy="229" rx="18" ry="5" fill="rgba(0,0,0,0.4)" />
             <line x1="117" y1="194" x2="114" y2="225" stroke="#2c3e5e" stroke-width="6" stroke-linecap="round" />
             <line x1="127" y1="194" x2="130" y2="225" stroke="#2c3e5e" stroke-width="6" stroke-linecap="round" />
             <rect x="110" y="152" width="24" height="44" rx="8" fill="#3a5275" />
-            <!-- Arme -->
             <line x1="112" y1="160" x2="101" y2="184" stroke="#3a5275" stroke-width="5.5" stroke-linecap="round" />
             <line x1="132" y1="160" x2="147" y2="156" stroke="#3a5275" stroke-width="5.5" stroke-linecap="round" />
-            <!-- Kopf -->
             <circle cx="122" cy="136" r="12" fill="#f2c49e" />
             <path d="M111,132 Q122,116 134,132 Z" fill="#2c201a" />
             <circle cx="118" cy="136" r="1.4" fill="#1e1622" />
             <circle cx="126" cy="136" r="1.4" fill="#1e1622" />
-            <!-- Mund: erst Grinsen, dann geknickt -->
             <path id="guy-mouth-smirk" d="M119,142 Q124,144 128,140" fill="none" stroke="#613328" stroke-width="1.6" stroke-linecap="round" />
             <path id="guy-mouth-sad" d="M118,144 Q122,140 126,144" fill="none" stroke="#613328" stroke-width="1.6" stroke-linecap="round" />
           </g>
 
-          <!-- DIE COOLE TANZENDE FRAU (Mitte) -->
+          <!-- DIE TANZENDE FRAU (Mitte) -->
           <g id="woman-body">
             <ellipse cx="200" cy="231" rx="22" ry="6" fill="rgba(0,0,0,0.42)" />
-            <!-- Beine -->
             <line x1="194" y1="192" x2="189" y2="224" stroke="#f5cba7" stroke-width="5.5" stroke-linecap="round" />
             <line x1="206" y1="192" x2="212" y2="224" stroke="#f5cba7" stroke-width="5.5" stroke-linecap="round" />
             <ellipse cx="189" cy="226" rx="5.5" ry="3" fill="#180f20" />
             <ellipse cx="212" cy="226" rx="5.5" ry="3" fill="#180f20" />
-            <!-- Braunes Haar hinten -->
             <ellipse cx="200" cy="134" rx="17" ry="20" fill="#542914" />
-            <!-- Pinkes Kleid -->
             <polygon points="189,146 211,146 220,196 180,196" fill="url(#dressGrad)" />
-            <!-- Arme -->
             <line id="woman-arm-left" x1="190" y1="152" x2="171" y2="136" stroke="#f5cba7" stroke-width="5" stroke-linecap="round" />
             <line id="woman-arm-right" x1="210" y1="152" x2="229" y2="134" stroke="#f5cba7" stroke-width="5" stroke-linecap="round" />
-            <!-- Kopf -->
             <circle cx="200" cy="130" r="13" fill="#f7d1b2" />
             <path d="M187,127 A13,13 0 0,1 213,127 Q200,122 187,127 Z" fill="#633017" />
-            <!-- Gesicht -->
             <circle cx="195.5" cy="130" r="1.5" fill="#1f121a" />
             <circle cx="204.5" cy="130" r="1.5" fill="#1f121a" />
             <path d="M196,135 Q200,139 204,135" fill="none" stroke="#a3224c" stroke-width="1.7" stroke-linecap="round" />
@@ -871,7 +888,6 @@
               <line x1="199" y1="129" x2="201" y2="129" stroke="#ffd166" stroke-width="1" />
             </g>
 
-            <!-- Glitzer in Szene 3 -->
             <g id="woman-sparkles" fill="#ffd166">
               <text x="218" y="116" font-size="13">✦</text>
               <text x="172" y="114" font-size="11">✦</text>
@@ -894,10 +910,10 @@
         </svg>
 
         <!-- Szenen-Untertitel -->
-        <div class="stage-caption" id="stage-caption">Geburtstagsparty in der Alten Kantine...</div>
+        <div class="stage-caption" id="stage-caption">Dein Geburtstag in der Alten Kantine, 'Alles aus Liebe' läuft und du tanzt.</div>
       </div>
 
-      <!-- Schritt-Indikatoren & Buttons -->
+      <!-- Fortschrittspunkte & Buttons -->
       <div class="stage-controls">
         <div class="step-dots" aria-label="Szenen-Auswahl">
           <button type="button" class="step-dot active" data-scene="1" aria-label="Szene 1"></button>
@@ -926,8 +942,8 @@
       </div>
     </section>
 
-    <!-- KARTE 3: Spotify Player -->
-    <section class="spotify-card" aria-label="Song auf Spotify">
+    <!-- KARTE 3: Erster Spotify-Player ('Alles aus Liebe') -->
+    <section class="spotify-card" aria-label="Song Alles aus Liebe auf Spotify">
       <iframe
         style="border-radius:12px"
         src="https://open.spotify.com/embed/track/1MDUhJgzfYnYd8U1AytwFv?utm_source=generator&theme=0"
@@ -937,7 +953,7 @@
         allowfullscreen=""
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
         loading="lazy"
-        title="Die Toten Hosen - Alles aus Liebe auf Spotify"
+        title="Die Toten Hosen Alles aus Liebe auf Spotify"
       ></iframe>
 
       <a
@@ -955,6 +971,38 @@
       <p class="spotify-tip">
         Tipp: In der Spotify-App startet der Song mit Premium direkt bei 0:00 in voller Länge.
       </p>
+    </section>
+
+    <!-- KARTE 4: Extra-Feld mit schwarzem Humor & zweitem Spotify-Player ('Bonnie & Clyde') -->
+    <section class="ps-card" aria-label="Kleiner Zusatz und zweiter Song auf Spotify">
+      <h3 class="ps-title">P.S. 😉</h3>
+      <p class="ps-text">
+        Es ist mir natürlich nicht entgangen, wie absurd dieses Lied zur jetzigen Situation passt. Nichtsdestotrotz plane ich ganz sicher kein solches Grand Finale. Ich möchte viel lieber Folgendes mit dir...
+      </p>
+
+      <iframe
+        style="border-radius:12px"
+        src="https://open.spotify.com/embed/track/2hZAJcLnFGk6V50TiD7yzm?utm_source=generator&theme=0"
+        width="100%"
+        height="152"
+        frameBorder="0"
+        allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        title="Die Toten Hosen Bonnie und Clyde auf Spotify"
+      ></iframe>
+
+      <a
+        class="spotify-btn"
+        href="https://open.spotify.com/track/2hZAJcLnFGk6V50TiD7yzm"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 0 1-.277-1.215c3.809-.87 7.076-.496 9.713 1.115a.623.623 0 0 1 .206.857zm1.223-2.723a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.452-1.492c3.632-1.102 8.147-.568 11.233 1.329a.78.78 0 0 1 .256 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.935.935 0 1 1-.543-1.79c3.532-1.072 9.404-.865 13.115 1.338a.935.935 0 0 1-.955 1.608z"/>
+        </svg>
+        In Spotify öffnen
+      </a>
     </section>
   </main>
 
@@ -1021,9 +1069,9 @@
 
       const SCENE_DURATION = 3500;
       const captions = {
-        1: "Geburtstagsparty in der Alten Kantine...",
-        2: "Ein Typ versucht sein Glück...",
-        3: "...und blitzt eiskalt ab.",
+        1: "Dein Geburtstag in der Alten Kantine, 'Alles aus Liebe' läuft und du tanzt.",
+        2: "Ein Typ kommt auf der Tanzfläche an und versucht sein Glück.",
+        3: "Du lässt ihn einfach eiskalt abblitzen.",
         4: "Du tanzt einfach weiter: Man, ist die cool!"
       };
 
