@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14. Dezember – Filmabend</title>
+  <script src="config.js"></script>
+  <style>
+    :root {
+      --bg-1: #130b24;
+      --card: rgba(24, 15, 43, 0.92);
+      --gold: #f5c96b;
+      --gold-soft: rgba(245, 201, 107, 0.35);
+      --pink: #ff5d8f;
+      --text: #f7f3ff;
+      --muted: #cbbfe6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #311954 0%, var(--bg-1) 70%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px 44px;
+      overflow-x: hidden;
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(2px 2px at 70% 20%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(3px 3px at 40% 80%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(2px 2px at 85% 65%, rgba(255,255,255,0.55), transparent);
+      background-size: 260px 260px;
+      animation: snowMove 18s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes snowMove {
+      from { transform: translateY(-20px); }
+      to { transform: translateY(240px); }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .back-bar {
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--gold-soft);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .lock-card {
+      border-radius: 22px;
+      background: linear-gradient(145deg, #2d184d, #190d30);
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      padding: 32px 22px;
+      text-align: center;
+    }
+
+    .door-stage {
+      perspective: 1200px;
+      margin: 8px auto;
+    }
+
+    .door-card {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #2d184d, #190d30);
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 25px var(--gold-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      transform-origin: left center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .door-card.opened {
+      transform: rotateY(-105deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .star-badge {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe29a 0%, var(--gold) 70%, #c89228 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(245, 201, 107, 0.6);
+      margin-bottom: 20px;
+      font-size: 38px;
+    }
+
+    .door-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .door-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .content {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.7s ease forwards;
+    }
+
+    .content.visible {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-box {
+      background: var(--card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .stage-svg {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #1b1136 0%, #2c194d 100%);
+      display: block;
+    }
+
+    .caption-bar {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--gold);
+      font-weight: 600;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .controls {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      background: var(--pink);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-small {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-small.accent {
+      background: linear-gradient(135deg, #ff5d8f, #b53874);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0d0818;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .yt-btn {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: #ff0033;
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 18px rgba(255, 0, 51, 0.35);
+    }
+
+    .message-title {
+      color: var(--gold);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .message-text {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .message-text p + p {
+      margin-top: 12px;
+    }
+
+    .smoke-puff {
+      animation: floatUp 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(-7px); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow"></div>
+
+  <div class="wrapper">
+    <div class="back-bar">
+      <a class="back-btn" href="index.html">← Zurück zum Kalender</a>
+    </div>
+
+    <div class="lock-card" id="lockCard" style="display:none;">
+      <div class="star-badge" style="margin: 0 auto 18px;">🔒</div>
+      <div class="door-title">14. Dezember</div>
+      <div class="door-sub" id="lockText">Noch etwas Geduld...</div>
+    </div>
+
+    <div class="door-stage" id="doorStage" style="display:none;">
+      <div class="door-card" id="doorCard" onclick="openDoor()">
+        <div class="star-badge">🎬❤️</div>
+        <div class="door-title">14. Dezember</div>
+        <div class="door-sub">Tippe zum Öffnen</div>
+      </div>
+    </div>
+
+    <div class="content" id="content">
+      <!-- 1. Animationsfenster -->
+      <div class="card-box">
+        <svg class="stage-svg" viewBox="0 0 400 220">
+          <rect x="0" y="0" width="400" height="220" fill="#1d1238" />
+          <rect x="24" y="20" width="130" height="75" rx="8" fill="#120a24" stroke="#f5c96b" stroke-width="2" />
+          <text x="89" y="54" fill="#63d2ff" font-size="13" font-weight="bold" text-anchor="middle">RIO - FILMABEND</text>
+          <text x="89" y="73" fill="#ff5d8f" font-size="11" text-anchor="middle">♪ Say You, Say Me ♪</text>
+
+          <circle cx="330" cy="48" r="24" fill="#f5c96b" opacity="0.22" />
+          <circle cx="330" cy="48" r="10" fill="#ffe29a" />
+
+          <rect x="70" y="135" width="260" height="52" rx="14" fill="#4a2c6d" />
+          <rect x="60" y="150" width="280" height="38" rx="10" fill="#5e388a" />
+
+          <g>
+            <circle cx="175" cy="112" r="16" fill="#ffd6ba" />
+            <path d="M159 112 Q175 90 191 112" fill="#4a2b1d" />
+            <circle cx="170" cy="111" r="2" fill="#222" />
+            <circle cx="180" cy="111" r="2" fill="#222" />
+            <path d="M170 118 Q175 123 180 118" stroke="#c94a6a" stroke-width="2" fill="none" />
+            <rect x="160" y="128" width="30" height="32" rx="10" fill="#ff5d8f" />
+
+            <circle cx="222" cy="112" r="16" fill="#ffd6ba" />
+            <path d="M206 108 Q222 92 238 108" fill="#2e241f" />
+            <circle cx="217" cy="111" r="2" fill="#222" />
+            <circle cx="227" cy="111" r="2" fill="#222" />
+            <path d="M217 118 Q222 123 227 118" stroke="#333" stroke-width="2" fill="none" />
+            <rect x="207" y="128" width="30" height="32" rx="10" fill="#3a7ca5" />
+          </g>
+
+          <g id="sceneOverlay"></g>
+        </svg>
+
+        <div class="caption-bar" id="captionBar">Szene 1: Filmabend bei Jutta und Bernd...</div>
+
+        <div class="controls">
+          <div class="dots">
+            <button class="dot active" onclick="goScene(0)" aria-label="Szene 1"></button>
+            <button class="dot" onclick="goScene(1)" aria-label="Szene 2"></button>
+            <button class="dot" onclick="goScene(2)" aria-label="Szene 3"></button>
+            <button class="dot" onclick="goScene(3)" aria-label="Szene 4"></button>
+          </div>
+          <div class="btn-row">
+            <button class="btn-small" id="pauseBtn" onclick="togglePause()">Pause</button>
+            <button class="btn-small accent" onclick="restartScenes()">Nochmal ansehen</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Videofenster vor dem Textfenster -->
+      <div class="card-box">
+        <div class="video-wrap">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/1FQX01bvIZk?rel=0"
+            title="Rio Filmausschnitt"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <a class="yt-btn" href="https://youtu.be/1FQX01bvIZk" target="_blank" rel="noopener noreferrer">
+          ▶ Direkt in YouTube öffnen
+        </a>
+      </div>
+
+      <!-- 3. Textfenster -->
+      <div class="card-box">
+        <div class="message-title">Filmabend in Juttas und Bernds Wohnung...</div>
+        <div class="message-text">
+          <p>Eigentlich wollte ich ja nur endlich mal kiffen ^^</p>
+          <p>Dabei haben wir beim zweiten Treffen diesen Film geschaut – und auch wenn es bei uns weniger handgreiflich zuging, so war es nicht weniger heiß (und das ganz ohne Lionel), auch wenn mich am nächsten Morgen die Anxiety fertig gemacht hat ^^</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DAY_NUMBER = 14;
+    const DEFAULT_UNLOCK = "2026-12-14T00:01";
+    const STORAGE_KEY = "adventskalender_overrides_2026";
+
+    function getUnlockTime() {
+      let unlock = (window.KALENDER_CONFIG && window.KALENDER_CONFIG[DAY_NUMBER]?.unlock) || DEFAULT_UNLOCK;
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        if (saved[DAY_NUMBER]?.unlock) unlock = saved[DAY_NUMBER].unlock;
+      } catch (e) {}
+      return unlock;
+    }
+
+    const scenes = [
+      {
+        caption: "Szene 1: Eigentlich wollte ich ja nur endlich mal kiffen ^^",
+        overlay: `
+          <g class="smoke-puff">
+            <circle cx="255" cy="92" r="7" fill="#ffffff" opacity="0.35"/>
+            <circle cx="268" cy="78" r="10" fill="#ffffff" opacity="0.25"/>
+            <circle cx="282" cy="64" r="12" fill="#ffffff" opacity="0.18"/>
+          </g>
+          <rect x="235" y="25" width="145" height="32" rx="10" fill="#fff8e7"/>
+          <text x="307" y="45" fill="#1d1238" font-size="11" font-weight="bold" text-anchor="middle">Nur kurz entspannen...</text>
+        `
+      },
+      {
+        caption: "Szene 2: Zweites Treffen, Sofa & 'Rio' läuft...",
+        overlay: `
+          <text x="198" y="84" fill="#ff5d8f" font-size="18" text-anchor="middle">❤️ ✨ ❤️</text>
+          <rect x="225" y="25" width="155" height="32" rx="10" fill="#fff8e7"/>
+          <text x="302" y="45" fill="#1d1238" font-size="11" font-weight="bold" text-anchor="middle">Weniger handgreiflich...</text>
+        `
+      },
+      {
+        caption: "Szene 3: ...aber mindestens genauso heiß (ganz ohne Lionel)!",
+        overlay: `
+          <text x="198" y="82" fill="#ff7b54" font-size="22" text-anchor="middle">🔥 ❤️ 🔥</text>
+          <rect x="215" y="25" width="165" height="32" rx="10" fill="#fff8e7"/>
+          <text x="297" y="45" fill="#1d1238" font-size="11" font-weight="bold" text-anchor="middle">Ganz ohne Lionel Richie!</text>
+        `
+      },
+      {
+        caption: "Szene 4: Der nächste Morgen – leichte Anxiety, aber unvergesslich ^^",
+        overlay: `
+          <text x="248" y="96" fill="#63d2ff" font-size="16">💧</text>
+          <rect x="205" y="25" width="175" height="32" rx="10" fill="#fff8e7"/>
+          <text x="292" y="45" fill="#1d1238" font-size="11" font-weight="bold" text-anchor="middle">Nächster Morgen: Anxiety ^^</text>
+        `
+      }
+    ];
+
+    let currentScene = 0;
+    let paused = false;
+    let timer = null;
+
+    function renderScene(index) {
+      currentScene = index;
+      document.getElementById("captionBar").textContent = scenes[index].caption;
+      document.getElementById("sceneOverlay").innerHTML = scenes[index].overlay;
+      document.querySelectorAll(".dot").forEach((d, i) => {
+        d.classList.toggle("active", i === index);
+      });
+    }
+
+    function startLoop() {
+      clearInterval(timer);
+      timer = setInterval(() => {
+        if (!paused) {
+          renderScene((currentScene + 1) % scenes.length);
+        }
+      }, 3400);
+    }
+
+    function showContentDirectly() {
+      document.getElementById("doorStage").style.display = "none";
+      document.getElementById("content").classList.add("visible");
+      renderScene(0);
+      startLoop();
+    }
+
+    function openDoor() {
+      const card = document.getElementById("doorCard");
+      const stage = document.getElementById("doorStage");
+      card.classList.add("opened");
+      setTimeout(() => {
+        stage.style.display = "none";
+        showContentDirectly();
+      }, 650);
+    }
+
+    function goScene(idx) {
+      renderScene(idx);
+      startLoop();
+    }
+
+    function togglePause() {
+      paused = !paused;
+      document.getElementById("pauseBtn").textContent = paused ? "Weiter" : "Pause";
+    }
+
+    function restartScenes() {
+      paused = false;
+      document.getElementById("pauseBtn").textContent = "Pause";
+      renderScene(0);
+      startLoop();
+    }
+
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const isPreview = params.get("vorschau") === "1";
+      const fromKalender = params.get("from") === "kalender";
+      const unlockStr = getUnlockTime();
+      const unlockDate = new Date(unlockStr);
+
+      if (!isPreview && new Date() < unlockDate) {
+        const formatted = unlockDate.toLocaleString("de-DE", {
+          day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
+        }) + " Uhr";
+        document.getElementById("lockText").textContent =
+          `Dieses Türchen öffnet sich erst am ${formatted}.`;
+        document.getElementById("lockCard").style.display = "block";
+        return;
+      }
+
+      if (fromKalender) {
+        showContentDirectly();
+      } else {
+        document.getElementById("doorStage").style.display = "block";
+      }
+    })();
+  </script>
+</body>
+</html>
