@@ -1,0 +1,14 @@
+// Zentrale Konfiguration für deinen Adventskalender (2026)
+window.KALENDER_CONFIG = {
+  14: { unlock: "2026-12-14T10:00", file: "tuerchen14.html" },
+  15: { unlock: "2026-12-15T00:01", file: "tuerchen15.html" },
+  16: { unlock: "2026-12-16T10:00", file: "tuerchen16.html" },
+  17: { unlock: "2026-12-17T10:00", file: "tuerchen17.html" },
+  18: { unlock: "2026-12-18T10:00", file: "tuerchen18.html" },
+  19: { unlock: "2026-12-19T10:00", file: "tuerchen19.html" },
+  20: { unlock: "2026-12-20T10:00", file: "tuerchen20.html" },
+  21: { unlock: "2026-12-21T10:00", file: "tuerchen21.html" },
+  22: { unlock: "2026-12-22T10:00", file: "tuerchen22.html" },
+  23: { unlock: "2026-12-23T10:00", file: "tuerchen23.html" },
+  24: { unlock: "2026-12-24T10:00", file: "tuerchen24.html" }
+};
