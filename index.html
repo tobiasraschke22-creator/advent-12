@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adventskalender</title>
+  <script src="config.js"></script>
+  <style>
+    :root {
+      --bg-1: #12081c;
+      --wood-front-1: #541d38;
+      --wood-front-2: #310e22;
+      --wood-front-3: #1d0714;
+      --gold: #f6ca6b;
+      --gold-bright: #ffe8ad;
+      --gold-soft: rgba(246, 202, 107, 0.4);
+      --pink: #ff5d8f;
+      --text: #fff9f0;
+      --muted: #e3cfb8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(255, 196, 102, 0.2) 0%, transparent 55%),
+        radial-gradient(circle at bottom, #2b113d 0%, var(--bg-1) 80%);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 26px 14px 64px;
+      overflow-x: hidden;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+
+    body.entering-room {
+      transform: scale(1.12);
+      opacity: 0.15;
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, rgba(255, 245, 220, 0.7), transparent),
+        radial-gradient(2px 2px at 70% 20%, rgba(255, 255, 255, 0.55), transparent),
+        radial-gradient(3px 3px at 40% 80%, rgba(255, 224, 150, 0.5), transparent),
+        radial-gradient(2px 2px at 85% 65%, rgba(255, 255, 255, 0.6), transparent);
+      background-size: 260px 260px;
+      animation: snowMove 18s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes snowMove {
+      from { transform: translateY(-20px); }
+      to { transform: translateY(240px); }
+    }
+
+    .grid {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 540px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .door-frame {
+      aspect-ratio: 1 / 1.2;
+      border-radius: 16px;
+      padding: 6px;
+      background: linear-gradient(155deg, #6d3449, #240b1b);
+      border: 1.5px solid var(--gold-soft);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.6),
+        inset 0 1px 1px rgba(255, 232, 173, 0.3);
+      cursor: pointer;
+      position: relative;
+      user-select: none;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .door-frame::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 10%;
+      right: 10%;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      pointer-events: none;
+    }
+
+    .door-frame.unlocked {
+      border-color: var(--gold);
+      box-shadow:
+        0 16px 32px rgba(0, 0, 0, 0.65),
+        0 0 20px rgba(246, 202, 107, 0.26);
+    }
+
+    .door-frame.unlocked:hover {
+      transform: translateY(-3px);
+    }
+
+    .door-frame.locked {
+      opacity: 0.86;
+    }
+
+    .door-cavity {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      background:
+        radial-gradient(circle at 50% 45%, #fffbe0 0%, #ffc864 34%, #d66524 68%, #2e0d20 100%);
+      box-shadow:
+        inset 0 6px 16px rgba(35, 8, 16, 0.85),
+        inset 0 -6px 14px rgba(60, 18, 10, 0.7);
+      perspective: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .cavity-interior {
+      text-align: center;
+      transform: scale(0.8);
+      opacity: 0.4;
+      transition: transform 0.85s ease, opacity 0.85s ease;
+    }
+
+    .door-frame.opening .cavity-interior {
+      transform: scale(1.12);
+      opacity: 1;
+    }
+
+    .cavity-icon {
+      font-size: 1.65rem;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95));
+    }
+
+    .door-wing {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+
+    .door-wing.left {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .door-wing.right {
+      right: 0;
+      transform-origin: right center;
+    }
+
+    .door-frame.opening .door-wing.left {
+      transform: rotateY(-128deg);
+    }
+
+    .door-frame.opening .door-wing.right {
+      transform: rotateY(128deg);
+    }
+
+    .wing-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .wing-front {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.02) 0px,
+          rgba(255, 255, 255, 0.02) 2px,
+          transparent 2px,
+          transparent 6px
+        ),
+        linear-gradient(165deg, var(--wood-front-1) 0%, var(--wood-front-2) 60%, var(--wood-front-3) 100%);
+      border-top: 1px solid rgba(246, 202, 107, 0.42);
+      border-bottom: 1px solid rgba(246, 202, 107, 0.42);
+    }
+
+    .door-wing.left .wing-front {
+      border-radius: 10px 0 0 10px;
+      border-left: 1px solid rgba(246, 202, 107, 0.45);
+      border-right: 1px solid rgba(0, 0, 0, 0.75);
+    }
+
+    .door-wing.right .wing-front {
+      border-radius: 0 10px 10px 0;
+      border-right: 1px solid rgba(246, 202, 107, 0.45);
+      border-left: 1px solid rgba(255, 224, 150, 0.16);
+    }
+
+    .wing-carving {
+      position: absolute;
+      inset: 9px 6px;
+      border: 1px solid rgba(246, 202, 107, 0.25);
+      border-radius: 4px;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+    }
+
+    .wing-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #7d3c2c, #471d18);
+      border: 1px solid rgba(246, 202, 107, 0.35);
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .door-wing.left .wing-back {
+      border-radius: 0 10px 10px 0;
+    }
+
+    .door-wing.right .wing-back {
+      border-radius: 10px 0 0 10px;
+    }
+
+    .hinge {
+      position: absolute;
+      width: 5px;
+      height: 15px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #ffe8ad, #b37e24);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+    }
+
+    .door-wing.left .hinge { left: 1px; }
+    .door-wing.right .hinge { right: 1px; }
+    .hinge.top { top: 16%; }
+    .hinge.bottom { bottom: 16%; }
+
+    .door-seal {
+      position: absolute;
+      right: -27px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #3d162c, #1a0713);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .door-num {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+
+    .door-subtag {
+      font-size: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .door-frame.unlocked .door-seal {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75), 0 0 12px rgba(246, 202, 107, 0.45);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 4, 16, 0.82);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 20;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #211036;
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .modal-body {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0d0818;
+      border: 1px solid var(--gold-soft);
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .yt-btn {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #ff0033;
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ff5d8f, #b53874);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-top: 8px;
+    }
+
+    .admin-trigger {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 10;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(24, 14, 43, 0.65);
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .admin-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      margin-bottom: 10px;
+    }
+
+    .admin-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+
+    .admin-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    input[type="datetime-local"] {
+      background: #120921;
+      border: 1px solid var(--gold-soft);
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      flex: 1;
+      min-width: 185px;
+    }
+
+    .mini-link {
+      font-size: 0.78rem;
+      color: var(--gold);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow"></div>
+
+  <div class="grid" id="calendarGrid"></div>
+
+  <button class="admin-trigger" onclick="openAdminPrompt()" title="Einstellungen">⚙️</button>
+
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-card">
+      <div class="modal-title" id="infoTitle">Noch verschlossen</div>
+      <div class="modal-body" id="infoBody"></div>
+      <div id="lockVideoBox" style="display:none;">
+        <div class="video-wrap">
+          <iframe
+            id="lockVideoFrame"
+            src=""
+            title="Ah ah ah - You didn't say the magic word"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <a class="yt-btn" id="lockVideoLink" href="https://youtu.be/ALxrbSNFfxQ" target="_blank" rel="noopener noreferrer">
+          ▶ Clip in YouTube öffnen
+        </a>
+      </div>
+      <button class="btn" onclick="closeModal('infoModal')">Alles klar</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-card">
+      <div class="modal-title">Türchen-Zeiten verwalten</div>
+      <div class="modal-body" style="font-size:0.84rem; color:var(--muted);">
+        Änderungen werden hier sofort aktiv. Damit deine Frau die neuen Zeiten auch auf ihrem Handy sieht, klicke unten auf <strong>config.js kopieren</strong> und füge den Inhalt auf GitHub in deine <code>config.js</code> ein.
+      </div>
+      <div id="adminList"></div>
+      <button class="btn" onclick="saveLocalAdmin()">Lokal speichern</button>
+      <button class="btn btn-secondary" onclick="copyConfigJs()">📋 config.js für GitHub kopieren</button>
+      <button class="btn btn-secondary" onclick="closeModal('adminModal')">Schließen</button>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PW = "BenParker";
+    const STORAGE_KEY = "adventskalender_overrides_2026";
+    const LOCK_VIDEO_ID = "ALxrbSNFfxQ";
+
+    const FALLBACK_CONFIG = {
+      14: { unlock: "2026-12-14T10:00", file: "tuerchen14.html", ready: true },
+      15: { unlock: "2026-12-15T00:01", file: "tuerchen15.html", ready: true },
+      16: { unlock: "2026-12-16T10:00", file: "tuerchen16.html", ready: false },
+      17: { unlock: "2026-12-17T10:00", file: "tuerchen17.html", ready: false },
+      18: { unlock: "2026-12-18T10:00", file: "tuerchen18.html", ready: false },
+      19: { unlock: "2026-12-19T10:00", file: "tuerchen19.html", ready: false },
+      20: { unlock: "2026-12-20T10:00", file: "tuerchen20.html", ready: false },
+      21: { unlock: "2026-12-21T10:00", file: "tuerchen21.html", ready: false },
+      22: { unlock: "2026-12-22T10:00", file: "tuerchen22.html", ready: false },
+      23: { unlock: "2026-12-23T10:00", file: "tuerchen23.html", ready: false },
+      24: { unlock: "2026-12-24T10:00", file: "tuerchen24.html", ready: false }
+    };
+
+    function getMergedConfig() {
+      const source = (window.KALENDER_CONFIG && window.KALENDER_CONFIG[14])
+        ? window.KALENDER_CONFIG
+        : FALLBACK_CONFIG;
+      const base = JSON.parse(JSON.stringify(source));
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        Object.keys(saved).forEach(day => {
+          if (base[day]) {
+            base[day].unlock = saved[day].unlock ?? base[day].unlock;
+            base[day].ready = saved[day].ready ?? base[day].ready;
+          }
+        });
+      } catch (e) {}
+      return base;
+    }
+
+    function formatGermanDateTime(isoStr) {
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      return d.toLocaleString("de-DE", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      }) + " Uhr";
+    }
+
+    function showInfoModal(title, text, withVideo) {
+      document.getElementById("infoTitle").textContent = title;
+      document.getElementById("infoBody").textContent = text;
+      const videoBox = document.getElementById("lockVideoBox");
+      const videoFrame = document.getElementById("lockVideoFrame");
+      const videoLink = document.getElementById("lockVideoLink");
+
+      if (withVideo) {
+        videoFrame.src = `https://www.youtube-nocookie.com/embed/${LOCK_VIDEO_ID}?rel=0`;
+        videoLink.href = `https://youtu.be/${LOCK_VIDEO_ID}`;
+        videoBox.style.display = "block";
+      } else {
+        videoFrame.src = "";
+        videoBox.style.display = "none";
+      }
+
+      document.getElementById("infoModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      if (id === "infoModal") {
+        document.getElementById("lockVideoFrame").src = "";
+      }
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById("calendarGrid");
+      grid.innerHTML = "";
+      const cfg = getMergedConfig();
+      const now = new Date();
+      const isPreview = new URLSearchParams(window.location.search).get("vorschau") === "1";
+
+      for (let day = 14; day <= 24; day++) {
+        const entry = cfg[day];
+        if (!entry) continue;
+
+        const unlockDate = new Date(entry.unlock);
+        const isUnlocked = isPreview || now >= unlockDate;
+
+        const frame = document.createElement("div");
+        frame.className = "door-frame " + (isUnlocked ? "unlocked" : "locked");
+        frame.innerHTML = `
+          <div class="door-cavity">
+            <div class="cavity-interior">
+              <div class="cavity-icon">🕯️✨❤️</div>
+            </div>
+
+            <div class="door-wing left">
+              <div class="wing-face wing-front">
+                <span class="hinge top"></span>
+                <span class="hinge bottom"></span>
+                <div class="wing-carving"></div>
+                <div class="door-seal">
+                  <div class="door-num">${day}</div>
+                  <div class="door-subtag">${isUnlocked ? "Dez" : "🔒"}</div>
+                </div>
+              </div>
+              <div class="wing-face wing-back"></div>
+            </div>
+
+            <div class="door-wing right">
+              <div class="wing-face wing-front">
+                <span class="hinge top"></span>
+                <span class="hinge bottom"></span>
+                <div class="wing-carving"></div>
+              </div>
+              <div class="wing-face wing-back"></div>
+            </div>
+          </div>
+        `;
+
+        frame.onclick = () => {
+          if (!isUnlocked) {
+            showInfoModal(
+              `Türchen ${day}. Dezember`,
+              `Ah ah ah! Noch nicht neugierig sein, dieses Türchen öffnet sich erst am ${formatGermanDateTime(entry.unlock)}.`,
+              true
+            );
+            return;
+          }
+
+          if (!entry.ready && !isPreview) {
+            showInfoModal(
+              `Türchen ${day}. Dezember`,
+              "Dieses Türchen wird gerade noch heimlich vorbereitet. Schau gleich noch einmal rein!",
+              false
+            );
+            return;
+          }
+
+          frame.classList.add("opening");
+          const target = `${entry.file}?from=kalender${isPreview ? "&vorschau=1" : ""}`;
+          setTimeout(() => {
+            document.body.classList.add("entering-room");
+          }, 420);
+          setTimeout(() => {
+            window.location.href = target;
+          }, 860);
+        };
+
+        grid.appendChild(frame);
+      }
+    }
+
+    function openAdminPrompt() {
+      const pw = prompt("Passwort eingeben:");
+      if (pw === null) return;
+      if (pw !== ADMIN_PW) {
+        alert("Falsches Passwort.");
+        return;
+      }
+      buildAdminUI();
+      document.getElementById("adminModal").classList.add("open");
+    }
+
+    function buildAdminUI() {
+      const list = document.getElementById("adminList");
+      list.innerHTML = "";
+      const cfg = getMergedConfig();
+
+      for (let day = 14; day <= 24; day++) {
+        const entry = cfg[day];
+        const row = document.createElement("div");
+        row.className = "admin-row";
+        row.innerHTML = `
+          <div class="admin-row-head">
+            <span>${day}. Dezember</span>
+            <a class="mini-link" href="${entry.file}?vorschau=1" target="_blank">Vorschau öffnen</a>
+          </div>
+          <div class="admin-controls">
+            <input type="datetime-local" id="dt_${day}" value="${entry.unlock}" />
+            <label style="font-size:0.8rem; display:flex; align-items:center; gap:5px;">
+              <input type="checkbox" id="rd_${day}" ${entry.ready ? "checked" : ""} /> Befüllt
+            </label>
+          </div>
+        `;
+        list.appendChild(row);
+      }
+    }
+
+    function collectAdminData() {
+      const result = {};
+      for (let day = 14; day <= 24; day++) {
+        const dtEl = document.getElementById(`dt_${day}`);
+        const rdEl = document.getElementById(`rd_${day}`);
+        if (dtEl && rdEl) {
+          result[day] = {
+            unlock: dtEl.value,
+            ready: rdEl.checked
+          };
+        }
+      }
+      return result;
+    }
+
+    function saveLocalAdmin() {
+      const data = collectAdminData();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      renderCalendar();
+      alert("Lokal gespeichert! Für alle anderen Geräte nutze bitte 'config.js für GitHub kopieren'.");
+    }
+
+    function copyConfigJs() {
+      const base = getMergedConfig();
+      const edited = collectAdminData();
+      Object.keys(edited).forEach(day => {
+        base[day].unlock = edited[day].unlock;
+        base[day].ready = edited[day].ready;
+      });
+
+      const code = `// Zentrale Konfiguration für deinen Adventskalender (2026)\nwindow.KALENDER_CONFIG = ${JSON.stringify(base, null, 2)};\n`;
+      navigator.clipboard.writeText(code).then(() => {
+        alert("Der Code für config.js wurde in deine Zwischenablage kopiert!");
+      }).catch(() => {
+        prompt("Bitte kopiere diesen Code manuell in deine config.js:", code);
+      });
+    }
+
+    renderCalendar();
+  </script>
+</body>
+</html>
