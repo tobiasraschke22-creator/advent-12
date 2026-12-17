@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>17. Dezember - Matze forever</title>
+  <script src="config.js"></script>
+  <style>
+    :root {
+      --bg-1: #130b24;
+      --card: rgba(24, 15, 43, 0.92);
+      --gold: #f5c96b;
+      --gold-soft: rgba(245, 201, 107, 0.35);
+      --pink: #ff5d8f;
+      --sbahn-green: #006f35;
+      --text: #f7f3ff;
+      --muted: #cbbfe6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #311954 0%, var(--bg-1) 70%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px 44px;
+      overflow-x: hidden;
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(2px 2px at 70% 20%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(3px 3px at 40% 80%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(2px 2px at 85% 65%, rgba(255,255,255,0.55), transparent);
+      background-size: 260px 260px;
+      animation: snowMove 18s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes snowMove {
+      from { transform: translateY(-20px); }
+      to { transform: translateY(240px); }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .back-bar {
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--gold-soft);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .lock-card {
+      border-radius: 22px;
+      background: linear-gradient(145deg, #2d184d, #190d30);
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    .door-stage {
+      perspective: 1200px;
+      margin: 8px auto;
+    }
+
+    .door-card {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #2d184d, #190d30);
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 25px var(--gold-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      transform-origin: left center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .door-card.opened {
+      transform: rotateY(-105deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .star-badge {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe29a 0%, var(--gold) 70%, #c89228 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(245, 201, 107, 0.6);
+      margin-bottom: 16px;
+      font-size: 34px;
+    }
+
+    .door-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .door-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .door-sound-hint {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--gold);
+      background: rgba(245, 201, 107, 0.14);
+      border: 1px solid var(--gold-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .content {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.7s ease forwards;
+    }
+
+    .content.visible {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-box {
+      background: var(--card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Musik-Leiste */
+    .music-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+    }
+
+    .music-card.needs-tap {
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(245, 201, 107, 0.4);
+    }
+
+    .music-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .music-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(245, 201, 107, 0.16);
+      border: 1px solid var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .music-icon.playing {
+      animation: musicBounce 0.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes musicBounce {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    .music-meta {
+      min-width: 0;
+    }
+
+    .music-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .music-btn {
+      flex-shrink: 0;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: linear-gradient(135deg, #ff5d8f, #b53874);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .music-btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .stage-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sbahn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--sbahn-green);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0d0818;
+      border: 1px solid var(--gold-soft);
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .yt-btn {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #ff0033;
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .message-title {
+      color: var(--gold);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .message-text {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .message-text p + p {
+      margin-top: 12px;
+    }
+
+    .matze-sig {
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+
+    .slideshow-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .slideshow-title {
+      color: var(--gold);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .slide-counter {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .slideshow-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #10091f;
+      border: 1px solid rgba(245, 201, 107, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+    }
+
+    .slideshow-viewport img {
+      max-width: 100%;
+      max-height: 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.35s ease;
+    }
+
+    .slide-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 201, 107, 0.45);
+      background: rgba(19, 11, 36, 0.72);
+      color: var(--gold);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+
+    .slide-arrow.prev { left: 8px; }
+    .slide-arrow.next { right: 8px; }
+
+    .slide-caption {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      min-height: 20px;
+    }
+
+    .slide-dots {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      background: var(--pink);
+    }
+
+    .missing-box {
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .missing-box code {
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow"></div>
+
+  <div class="wrapper">
+    <div class="back-bar">
+      <a class="back-btn" href="index.html">← Zurück zum Kalender</a>
+    </div>
+
+    <div class="lock-card" id="lockCard" style="display:none;">
+      <div class="star-badge" style="margin: 0 auto 14px;">🔒</div>
+      <div class="door-title">17. Dezember</div>
+      <div class="door-sub" id="lockText">Noch etwas Geduld...</div>
+      <div class="video-wrap" style="margin-top:16px;">
+        <iframe
+          id="lockFrame"
+          src=""
+          title="Ah ah ah - You didn't say the magic word"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <a class="yt-btn" href="https://youtu.be/ALxrbSNFfxQ" target="_blank" rel="noopener noreferrer">
+        ▶ Clip in YouTube öffnen
+      </a>
+    </div>
+
+    <div class="door-stage" id="doorStage" style="display:none;">
+      <div class="door-card" id="doorCard" onclick="openDoor()">
+        <div class="star-badge">🐾❤️</div>
+        <div class="door-title">17. Dezember</div>
+        <div class="door-sub">Tippe zum Öffnen</div>
+        <div class="door-sound-hint">🔊 Mit Musik</div>
+      </div>
+    </div>
+
+    <div class="content" id="content">
+      <!-- 1. Musik-Leiste -->
+      <div class="card-box music-card" id="musicCard">
+        <div class="music-left">
+          <div class="music-icon" id="musicIcon">🎵</div>
+          <div class="music-meta">
+            <div class="music-title">Matze die Katze</div>
+            <div class="music-status" id="musicStatus">Bereit zum Abspielen</div>
+          </div>
+        </div>
+        <button class="music-btn" id="musicBtn" onclick="toggleMusic()">▶ Abspielen</button>
+      </div>
+      <div class="missing-box" id="audioErrorBox" style="display:none; background: var(--card); border: 1px dashed var(--gold-soft); border-radius: 14px; margin-top: -6px;">
+        Audio-Datei <code>matze-song.mp3</code> noch nicht im Ordner gefunden.<br>
+        Lade sie auf GitHub direkt neben <code>tuerchen17.html</code> hoch.
+      </div>
+
+      <!-- 2. YouTube Knet-Video -->
+      <div class="card-box">
+        <div class="stage-label">
+          <span class="sbahn-pill">S Berlin</span>
+          <span>Heimfahrt mit Matze</span>
+        </div>
+        <div class="video-wrap">
+          <iframe
+            id="matzeFrame"
+            src=""
+            title="Matze in der Berliner S-Bahn"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <a class="yt-btn" href="https://youtu.be/1vpPMiM4wfk" target="_blank" rel="noopener noreferrer">
+          ▶ Video in YouTube öffnen
+        </a>
+      </div>
+
+      <!-- 3. Textfenster -->
+      <div class="card-box">
+        <div class="message-title">Unser erstes Kind 🐾</div>
+        <div class="message-text">
+          <p>Unser erstes Kind, 4 Pfoten, rotes Fell und unfassbar viel Attitüde.</p>
+          <p>Wir wollten einfach nur mal schauen gehen, mit Katzenkorb in den Öffentlichen und sind mit ihr nach Hause gekommen.</p>
+          <p class="matze-sig">Matze forever. ❤️</p>
+        </div>
+      </div>
+
+      <!-- 4. Foto-Slideshow -->
+      <div class="card-box">
+        <div class="slideshow-head">
+          <div class="slideshow-title">Matze-Erinnerungen</div>
+          <div class="slide-counter" id="slideCounter">1 / 10</div>
+        </div>
+
+        <div class="slideshow-viewport" id="slideViewport">
+          <button class="slide-arrow prev" onclick="stepSlide(-1)" aria-label="Vorheriges Bild">‹</button>
+          <div id="slideHolder" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;"></div>
+          <button class="slide-arrow next" onclick="stepSlide(1)" aria-label="Nächstes Bild">›</button>
+        </div>
+
+        <div class="slide-caption" id="slideCaption"></div>
+        <div class="slide-dots" id="slideDots"></div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="matzeAudio" preload="auto"></audio>
+
+  <script>
+    const DAY_NUMBER = 17;
+    const DEFAULT_UNLOCK = "2026-12-17T10:00";
+    const STORAGE_KEY = "adventskalender_overrides_2026";
+    const LOCK_VIDEO_ID = "ALxrbSNFfxQ";
+    const MATZE_VIDEO_ID = "1vpPMiM4wfk";
+
+    // Einstellungen für den Song
+    const MATZE_AUDIO_SRC = "matze-song.mp3";
+    const AUDIO_VOLUME = 0.7;
+    const LOOP_AUDIO = false;
+    // true = zeigt die Tür auch nach dem Kalender-Klick an, damit der Tipp den Ton zuverlässig freigibt
+    const ALWAYS_SHOW_DOOR = true;
+
+    const SLIDESHOW_PHOTOS = [
+      { src: "2012-11-17 12.18.19.jpg", caption: "Schon direkt im Korb zu Hause (zwischen Club-Mate & Frühstück)" },
+      { src: "2012-11-16 16.56.04.jpg", caption: "Undercover unter der Bettdecke" },
+      { src: "2012-12-13 17.27.51.jpg", caption: "Feierabend-Kuscheln auf dem Sofa" },
+      { src: "2013-01-21 08.09.41.jpg", caption: "Laser-Augen aktiviert" },
+      { src: "2013-08-17 15.22.55.jpg", caption: "Bitte nicht stören, Schönheitsschlaf" },
+      { src: "2013-08-30 20.07.49 - Kopie (2).jpg", caption: "Balkon-Date mit Blickkontakt" },
+      { src: "IMG_20171216_072117-01.jpg", caption: "Morgendliche Beute: Die Plüschmaus gehört mir" },
+      { src: "20180115_222227-01.jpg", caption: "Sofa-Selfie mit der Chefin" },
+      { src: "20190518_081640-01.jpg", caption: "Zusammengerollt zum roten Flauschball" },
+      { src: "20190518_083119-01.jpg", caption: "Tiefenentspannt (mit Sommersprossen auf der Nase)" }
+    ];
+
+    let currentSlide = 0;
+    let touchStartX = 0;
+    let audioReady = false;
+    let audioMissing = false;
+
+    function getUnlockTime() {
+      let unlock = (window.KALENDER_CONFIG && window.KALENDER_CONFIG[DAY_NUMBER]?.unlock) || DEFAULT_UNLOCK;
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        if (saved[DAY_NUMBER]?.unlock) unlock = saved[DAY_NUMBER].unlock;
+      } catch (e) {}
+      return unlock;
+    }
+
+    function setupAudio() {
+      if (audioReady) return;
+      audioReady = true;
+
+      const audio = document.getElementById("matzeAudio");
+      const btn = document.getElementById("musicBtn");
+      const status = document.getElementById("musicStatus");
+      const icon = document.getElementById("musicIcon");
+      const card = document.getElementById("musicCard");
+      const errBox = document.getElementById("audioErrorBox");
+
+      audio.src = encodeURI(MATZE_AUDIO_SRC);
+      audio.volume = AUDIO_VOLUME;
+      audio.loop = LOOP_AUDIO;
+
+      audio.addEventListener("play", () => {
+        btn.textContent = "⏸ Pause";
+        status.textContent = "Läuft gerade...";
+        icon.classList.add("playing");
+        card.classList.remove("needs-tap");
+        errBox.style.display = "none";
+      });
+
+      audio.addEventListener("pause", () => {
+        if (audio.ended) return;
+        btn.textContent = "▶ Weiter";
+        status.textContent = "Pausiert";
+        icon.classList.remove("playing");
+      });
+
+      audio.addEventListener("ended", () => {
+        btn.textContent = "↺ Nochmal";
+        status.textContent = "Fertig gespielt";
+        icon.classList.remove("playing");
+      });
+
+      audio.addEventListener("error", () => {
+        audioMissing = true;
+        btn.disabled = true;
+        btn.textContent = "Fehlt noch";
+        status.textContent = "Audiodatei nicht gefunden";
+        icon.classList.remove("playing");
+        card.classList.remove("needs-tap");
+        errBox.style.display = "block";
+      });
+    }
+
+    function startMusic() {
+      setupAudio();
+      if (audioMissing) return;
+
+      const audio = document.getElementById("matzeAudio");
+      const status = document.getElementById("musicStatus");
+      const card = document.getElementById("musicCard");
+
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          if (!audioMissing) {
+            status.textContent = "Tippe auf Abspielen für den Ton";
+            card.classList.add("needs-tap");
+          }
+        });
+      }
+    }
+
+    function toggleMusic() {
+      setupAudio();
+      if (audioMissing) return;
+
+      const audio = document.getElementById("matzeAudio");
+      if (audio.paused || audio.ended) {
+        if (audio.ended) audio.currentTime = 0;
+        startMusic();
+      } else {
+        audio.pause();
+      }
+    }
+
+    function buildSlideDots() {
+      const dots = document.getElementById("slideDots");
+      dots.innerHTML = "";
+      SLIDESHOW_PHOTOS.forEach((_, i) => {
+        const d = document.createElement("button");
+        d.className = "dot" + (i === 0 ? " active" : "");
+        d.setAttribute("aria-label", `Bild ${i + 1}`);
+        d.addEventListener("click", () => renderSlide(i));
+        dots.appendChild(d);
+      });
+    }
+
+    function renderSlide(idx) {
+      currentSlide = (idx + SLIDESHOW_PHOTOS.length) % SLIDESHOW_PHOTOS.length;
+      const item = SLIDESHOW_PHOTOS[currentSlide];
+      const holder = document.getElementById("slideHolder");
+      holder.innerHTML = "";
+
+      const img = document.createElement("img");
+      img.src = encodeURI(item.src);
+      img.alt = item.caption || `Foto ${currentSlide + 1}`;
+      img.addEventListener("error", () => {
+        holder.innerHTML = `<div class="missing-box">Foto <code>${item.src}</code> noch nicht im Ordner gefunden.<br>Lade es auf GitHub neben <code>tuerchen17.html</code> hoch.</div>`;
+      });
+      holder.appendChild(img);
+
+      document.getElementById("slideCounter").textContent = `${currentSlide + 1} / ${SLIDESHOW_PHOTOS.length}`;
+      document.getElementById("slideCaption").textContent = item.caption || "";
+      document.querySelectorAll("#slideDots .dot").forEach((d, i) => {
+        d.classList.toggle("active", i === currentSlide);
+      });
+    }
+
+    function stepSlide(delta) {
+      renderSlide(currentSlide + delta);
+    }
+
+    function bindSwipe() {
+      const vp = document.getElementById("slideViewport");
+      vp.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      vp.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 40) {
+          stepSlide(diff < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
+
+    function showContentDirectly(tryAutoplay) {
+      document.getElementById("doorStage").style.display = "none";
+      document.getElementById("content").classList.add("visible");
+      document.getElementById("matzeFrame").src =
+        `https://www.youtube-nocookie.com/embed/${MATZE_VIDEO_ID}?rel=0`;
+      buildSlideDots();
+      renderSlide(0);
+      bindSwipe();
+      if (tryAutoplay) {
+        startMusic();
+      }
+    }
+
+    function openDoor() {
+      // Direkt im Klick-Event starten, damit mobile Browser den Ton freigeben
+      startMusic();
+      const card = document.getElementById("doorCard");
+      const stage = document.getElementById("doorStage");
+      card.classList.add("opened");
+      setTimeout(() => {
+        stage.style.display = "none";
+        showContentDirectly(false);
+      }, 650);
+    }
+
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const isPreview = params.get("vorschau") === "1";
+      const fromKalender = params.get("from") === "kalender";
+      const unlockStr = getUnlockTime();
+      const unlockDate = new Date(unlockStr);
+
+      if (!isPreview && new Date() < unlockDate) {
+        const formatted = unlockDate.toLocaleString("de-DE", {
+          day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
+        }) + " Uhr";
+        document.getElementById("lockText").textContent =
+          `Ah ah ah! Dieses Türchen öffnet sich erst am ${formatted}.`;
+        document.getElementById("lockFrame").src =
+          `https://www.youtube-nocookie.com/embed/${LOCK_VIDEO_ID}?rel=0`;
+        document.getElementById("lockCard").style.display = "block";
+        return;
+      }
+
+      setupAudio();
+
+      if (fromKalender && !ALWAYS_SHOW_DOOR) {
+        showContentDirectly(true);
+      } else {
+        document.getElementById("doorStage").style.display = "block";
+      }
+    })();
+  </script>
+</body>
+</html>
