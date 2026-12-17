@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>18. Dezember - Innsbruck 2012</title>
+  <script src="config.js"></script>
+  <style>
+    :root {
+      --bg-1: #130b24;
+      --card: rgba(24, 15, 43, 0.92);
+      --gold: #f5c96b;
+      --gold-soft: rgba(245, 201, 107, 0.35);
+      --pink: #ff5d8f;
+      --text: #f7f3ff;
+      --muted: #cbbfe6;
+      --alpine-blue: #6fb3f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #311954 0%, var(--bg-1) 70%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px 48px;
+      overflow-x: hidden;
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(2px 2px at 70% 20%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(3px 3px at 40% 80%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(2px 2px at 85% 65%, rgba(255,255,255,0.55), transparent);
+      background-size: 260px 260px;
+      animation: snowMove 18s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes snowMove {
+      from { transform: translateY(-20px); }
+      to { transform: translateY(240px); }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .back-bar {
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--gold-soft);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .lock-card {
+      border-radius: 22px;
+      background: linear-gradient(145deg, #2d184d, #190d30);
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    .door-stage {
+      perspective: 1200px;
+      margin: 8px auto;
+    }
+
+    .door-card {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #2d184d, #190d30);
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 25px var(--gold-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      transform-origin: left center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .door-card.opened {
+      transform: rotateY(-105deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .star-badge {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe29a 0%, var(--gold) 70%, #c89228 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(245, 201, 107, 0.6);
+      margin-bottom: 16px;
+      font-size: 34px;
+    }
+
+    .door-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .door-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .door-sound-hint {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--gold);
+      background: rgba(245, 201, 107, 0.14);
+      border: 1px solid var(--gold-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .content {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.7s ease forwards;
+    }
+
+    .content.visible {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-box {
+      background: var(--card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    /* Lock-Video */
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0d0818;
+      border: 1px solid var(--gold-soft);
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .yt-btn {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #ff0033;
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    /* Cinema Player Header */
+    .cinema-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .cinema-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(111, 179, 242, 0.25), rgba(245, 201, 107, 0.2));
+      border: 1px solid rgba(245, 201, 107, 0.4);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .cinema-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Cinema Viewport */
+    .cinema-shell {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #06040b;
+      border: 1px solid rgba(245, 201, 107, 0.35);
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Fullscreen Fallback (für iOS Safari / Vollbild) */
+    .cinema-shell.pseudo-fs {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      border-radius: 0;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #050309;
+    }
+
+    .cinema-shell:fullscreen {
+      border-radius: 0;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #050309;
+    }
+
+    .cinema-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #040307;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cinema-shell.pseudo-fs .cinema-stage,
+    .cinema-shell:fullscreen .cinema-stage {
+      aspect-ratio: auto;
+      flex: 1;
+      height: 100%;
+      width: 100%;
+    }
+
+    /* Zwei überblendende Foto-Ebenen */
+    .slide-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      overflow: hidden;
+      will-change: opacity;
+      pointer-events: none;
+    }
+
+    .slide-bg {
+      position: absolute;
+      inset: -12%;
+      width: 124%;
+      height: 124%;
+      object-fit: cover;
+      filter: blur(22px) brightness(0.42) saturate(1.15);
+      will-change: transform;
+      transform-origin: center center;
+    }
+
+    .slide-fg {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      will-change: transform;
+      transform-origin: center center;
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    .slide-missing {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      background: radial-gradient(circle, #1f1238, #08050f);
+    }
+
+    .slide-missing code {
+      margin-top: 6px;
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      word-break: break-all;
+    }
+
+    /* Sanfte Kino-Vignette */
+    .vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.45) 100%),
+        linear-gradient(to top, rgba(6, 4, 11, 0.78) 0%, transparent 28%);
+    }
+
+    /* Intro & Outro Schriftzug */
+    .title-card {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 26px 22px;
+      background: radial-gradient(circle at 50% 45%, #1d1330 0%, #050308 78%);
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    .title-kicker {
+      font-size: 0.7rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(245, 201, 107, 0.8);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .title-date {
+      font-size: clamp(1.55rem, 6.2vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-shadow: 0 0 28px rgba(245, 201, 107, 0.38);
+      line-height: 1.15;
+    }
+
+    .title-line {
+      height: 1.5px;
+      width: 68%;
+      max-width: 240px;
+      margin: 12px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+
+    .title-sub {
+      font-size: clamp(1rem, 3.8vw, 1.32rem);
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+      line-height: 1.35;
+    }
+
+    .title-note {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .replay-pill {
+      margin-top: 18px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #ff5d8f, #b53874);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      pointer-events: auto;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Untertitel / Zeitstempel unten links */
+    .caption-overlay {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      z-index: 5;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .caption-overlay.hidden {
+      opacity: 0;
+    }
+
+    .cap-time {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(10, 6, 18, 0.68);
+      border: 1px solid rgba(245, 201, 107, 0.32);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      backdrop-filter: blur(4px);
+    }
+
+    .cap-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      line-height: 1.25;
+    }
+
+    /* Top-right counter inside stage */
+    .stage-counter {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 5;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #f7f3ff;
+      background: rgba(10, 6, 18, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 3px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+
+    /* Großer Play-Hinweis bei pausiertem Zustand */
+    .center-play {
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .center-play.show {
+      opacity: 1;
+    }
+
+    .center-play-btn {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: rgba(19, 11, 36, 0.8);
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-size: 1.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 4px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    /* Steuerleiste */
+    .controls-bar {
+      background: #0d0818;
+      border-top: 1px solid rgba(245, 201, 107, 0.2);
+      padding: 10px 12px 11px;
+    }
+
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .time-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 34px;
+      text-align: center;
+    }
+
+    .seek-track {
+      position: relative;
+      flex: 1;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .seek-rail {
+      position: relative;
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .seek-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--pink));
+      border-radius: 999px;
+    }
+
+    .seek-thumb {
+      position: absolute;
+      left: 0%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(245, 201, 107, 0.75);
+      pointer-events: none;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border-radius: 999px;
+      height: 34px;
+      min-width: 34px;
+      padding: 0 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .ctrl-btn.primary {
+      background: linear-gradient(135deg, #ff5d8f, #b53874);
+      border-color: transparent;
+      padding: 0 14px;
+    }
+
+    .ctrl-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(245, 201, 107, 0.14);
+    }
+
+    .song-row {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .song-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .audio-warn {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px dashed var(--gold-soft);
+      background: rgba(245, 201, 107, 0.07);
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .audio-warn code {
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Textfenster */
+    .message-title {
+      color: var(--gold);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .message-text {
+      font-size: 0.96rem;
+      line-height: 1.62;
+      color: var(--text);
+    }
+
+    .message-text p + p {
+      margin-top: 12px;
+    }
+
+    /* Kapitel / Foto-Übersicht */
+    .chapters-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      border: none;
+      color: var(--gold);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    .chapters-grid {
+      display: none;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .chapters-grid.open {
+      display: grid;
+    }
+
+    .thumb-btn {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: #0d0818;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .thumb-btn.current {
+      border-color: var(--gold);
+      box-shadow: 0 0 10px rgba(245, 201, 107, 0.55);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-num {
+      position: absolute;
+      bottom: 2px;
+      right: 3px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    .chapters-hint {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+      display: none;
+    }
+
+    .chapters-hint.open {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow"></div>
+
+  <div class="wrapper">
+    <div class="back-bar">
+      <a class="back-btn" href="index.html">← Zurück zum Kalender</a>
+    </div>
+
+    <!-- Sperrbildschirm -->
+    <div class="lock-card" id="lockCard" style="display:none;">
+      <div class="star-badge" style="margin: 0 auto 14px;">🔒</div>
+      <div class="door-title">18. Dezember</div>
+      <div class="door-sub" id="lockText">Noch etwas Geduld...</div>
+      <div class="video-wrap" style="margin-top:16px;">
+        <iframe
+          id="lockFrame"
+          src=""
+          title="Ah ah ah - You didn't say the magic word"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <a class="yt-btn" href="https://youtu.be/ALxrbSNFfxQ" target="_blank" rel="noopener noreferrer">
+        ▶ Clip in YouTube öffnen
+      </a>
+    </div>
+
+    <!-- Geschlossenes Türchen (gibt Audio auf dem Handy frei) -->
+    <div class="door-stage" id="doorStage" style="display:none;">
+      <div class="door-card" id="doorCard" onclick="openDoor()">
+        <div class="star-badge">🏔️❤️</div>
+        <div class="door-title">18. Dezember</div>
+        <div class="door-sub">Tippe zum Öffnen</div>
+        <div class="door-sound-hint">🔊 Mit Videomontage &amp; Musik</div>
+      </div>
+    </div>
+
+    <!-- Inhalt -->
+    <div class="content" id="content">
+      <!-- 1. Kino-Videomontage -->
+      <div class="card-box">
+        <div class="cinema-head">
+          <span class="cinema-badge">🏔️ Innsbruck 2012</span>
+          <span class="cinema-meta">25 Fotos · Kino-Montage</span>
+        </div>
+
+        <div class="cinema-shell" id="cinemaShell">
+          <div class="cinema-stage" id="cinemaStage" onclick="handleStageClick(event)">
+            <!-- Layer A & B für weiche Überblendungen -->
+            <div class="slide-layer" id="layerA">
+              <img class="slide-bg" id="bgA" alt="" />
+              <img class="slide-fg" id="fgA" alt="" />
+              <div class="slide-missing" id="missA"></div>
+            </div>
+            <div class="slide-layer" id="layerB">
+              <img class="slide-bg" id="bgB" alt="" />
+              <img class="slide-fg" id="fgB" alt="" />
+              <div class="slide-missing" id="missB"></div>
+            </div>
+
+            <div class="vignette"></div>
+
+            <!-- Intro-Schriftzug -->
+            <div class="title-card" id="introCard">
+              <div class="title-kicker">18. Dezember · Innsbruck</div>
+              <div class="title-date">19.04.2012</div>
+              <div class="title-line" id="introLine"></div>
+              <div class="title-sub">04:15 Start am Gesundbrunnen</div>
+              <div class="title-note">Unsere erste gemeinsame Reise</div>
+            </div>
+
+            <!-- Outro-Schriftzug -->
+            <div class="title-card" id="outroCard">
+              <div class="title-kicker">Ende der Reise</div>
+              <div class="title-date">Innsbruck 2012</div>
+              <div class="title-line" id="outroLine"></div>
+              <div class="title-sub">Die erste von vielen gemeinsamen Reisen ❤️</div>
+              <button class="replay-pill" type="button" onclick="restartMontage(event)">↺ Nochmal ansehen</button>
+            </div>
+
+            <div class="stage-counter" id="stageCounter">Intro</div>
+
+            <div class="caption-overlay" id="captionOverlay">
+              <div class="cap-time" id="capTime"></div>
+              <div class="cap-text" id="capText"></div>
+            </div>
+
+            <div class="center-play" id="centerPlay">
+              <button class="center-play-btn" type="button" onclick="togglePlay(event)" aria-label="Abspielen">▶</button>
+            </div>
+          </div>
+
+          <!-- Transport-Steuerung -->
+          <div class="controls-bar">
+            <div class="timeline-row">
+              <span class="time-label" id="curTime">0:00</span>
+              <div class="seek-track" id="seekTrack">
+                <div class="seek-rail">
+                  <div class="seek-fill" id="seekFill"></div>
+                </div>
+                <div class="seek-thumb" id="seekThumb"></div>
+              </div>
+              <span class="time-label" id="durTime">3:19</span>
+            </div>
+
+            <div class="btn-row">
+              <div class="btn-group">
+                <button class="ctrl-btn" type="button" onclick="jumpScene(-1)" title="Vorheriges Foto" aria-label="Vorheriges Foto">⏮</button>
+                <button class="ctrl-btn primary" type="button" id="playPauseBtn" onclick="togglePlay(event)">⏸ Pause</button>
+                <button class="ctrl-btn" type="button" onclick="jumpScene(1)" title="Nächstes Foto" aria-label="Nächstes Foto">⏭</button>
+              </div>
+              <div class="btn-group">
+                <button class="ctrl-btn active" type="button" id="captionBtn" onclick="toggleCaptions()" title="Untertitel ein/aus">CC</button>
+                <button class="ctrl-btn" type="button" id="muteBtn" onclick="toggleMute()" title="Ton an/aus" aria-label="Ton an/aus">🔊</button>
+                <button class="ctrl-btn" type="button" id="fsBtn" onclick="toggleFullscreen()" title="Vollbild" aria-label="Vollbild">⛶</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="song-row">
+          <span class="song-name" id="songLabel">🎵 Soundtrack: Call Me Maybe</span>
+          <span id="playStatusText">Bereit</span>
+        </div>
+
+        <div class="audio-warn" id="audioWarn">
+          Audiodatei <code>innsbruck-song.mp3</code> wurde noch nicht im Ordner gefunden.
+          Die Montage läuft solange lautlos durch. Lade deinen Song als
+          <code>innsbruck-song.mp3</code> (oder im Originalnamen) direkt neben
+          <code>tuerchen18.html</code> hoch.
+        </div>
+      </div>
+
+      <!-- 2. Textfenster -->
+      <div class="card-box">
+        <div class="message-title">Innsbruck · Unsere erste gemeinsame Reise ❤️</div>
+        <div class="message-text">
+          <p>Unsere erste Reise in das Land bzw. in die Stadt, in die ich vor dir am liebsten ausgewandert wäre: Innsbruck.</p>
+          <p>Los ging es um 04:15 Uhr am Gesundbrunnen, und am Ende hatten wir Schnee, Sonne, Berge und jede Menge Erinnerungen im Gepäck.</p>
+        </div>
+      </div>
+
+      <!-- 3. Alle 25 Fotos als Kapitel-Auswahl -->
+      <div class="card-box">
+        <button class="chapters-toggle" type="button" onclick="toggleChapters()">
+          <span>Alle 25 Momente direkt anspringen</span>
+          <span id="chaptersArrow">▼</span>
+        </button>
+        <div class="chapters-grid" id="chaptersGrid"></div>
+        <div class="chapters-hint" id="chaptersHint">Tippe auf ein Foto, um die Montage direkt dort fortzusetzen.</div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <script>
+    const DAY_NUMBER = 18;
+    const DEFAULT_UNLOCK = "2026-12-18T10:00";
+    const STORAGE_KEY = "adventskalender_overrides_2026";
+    const LOCK_VIDEO_ID = "ALxrbSNFfxQ";
+    const ALWAYS_SHOW_DOOR = true;
+
+    // Audio-Dateinamen (probiert erst innsbruck-song.mp3, dann den Originalnamen)
+    const AUDIO_CANDIDATES = [
+      "innsbruck-song.mp3",
+      "Carly Rae Jepsen - Call Me Maybe_256k.mp3"
+    ];
+    const DEFAULT_DURATION = 199.5; // Exakte Länge von Call Me Maybe (3:19.5)
+    const INTRO_DUR = 6.0;
+    const OUTRO_DUR = 6.0;
+    const FADE_DUR = 1.1;
+
+    // Alle 25 Fotos chronologisch nach Datum & Uhrzeit sortiert
+    const PHOTOS = [
+      { src: "2012-04-19_041521.jpg", date: "19.04.2012 · 04:15", caption: "Start am Gesundbrunnen, Rucksack sitzt" },
+      { src: "2012-04-19_041556.jpg", date: "19.04.2012 · 04:15", caption: "Erstes Selfie vor der Abfahrt" },
+      { src: "2012-04-19_041632.jpg", date: "19.04.2012 · 04:16", caption: "Gleis 7 Richtung München Hbf" },
+      { src: "2012-04-19_042842.jpg", date: "19.04.2012 · 04:28", caption: "Früh im Zug mit Club-Mate" },
+      { src: "2012-04-19_105621.jpg", date: "19.04.2012 · 10:56", caption: "Tobi & Steffi in der Vormittagssonne" },
+      { src: "2012-04-19_130602.jpg", date: "19.04.2012 · 13:06", caption: "Kurzer Abdeckstift-Check" },
+      { src: "2012-04-19_152012.jpg", date: "19.04.2012 · 15:20", caption: "Endlich da: Berge & Inn vor uns" },
+      { src: "2012-04-19_163649.jpg", date: "19.04.2012 · 16:36", caption: "Eis- und Waffelpause in der Sonne" },
+      { src: "2012-04-19_190340.jpg", date: "19.04.2012 · 19:03", caption: "Arm in Arm über die Holzbrücke" },
+      { src: "2012-04-19_203508.jpg", date: "19.04.2012 · 20:35", caption: "Fertigmachen für den Abend" },
+      { src: "2012-04-19_203825.jpg", date: "19.04.2012 · 20:38", caption: "Teamwork mit dem Spiegelrahmen" },
+      { src: "2012-04-19_220541.jpg", date: "19.04.2012 · 22:05", caption: "Abendstimmung vor der roten Wand" },
+      { src: "2012-04-19_220619.jpg", date: "19.04.2012 · 22:06", caption: "Erst mal anstoßen" },
+      { src: "2012-04-19_220636.jpg", date: "19.04.2012 · 22:06", caption: "Ein Glas Weißwein in guter Runde" },
+      { src: "2012-04-19_231521.jpg", date: "19.04.2012 · 23:15", caption: "Zu dritt auf der Couch" },
+      { src: "2012-04-19_231647.jpg", date: "19.04.2012 · 23:16", caption: "Gemütlich unterm Innsbruck-Panorama" },
+      { src: "2012-04-20_134742.jpg", date: "20.04.2012 · 13:47", caption: "Almhütten & schneebedeckte Gipfel" },
+      { src: "2012-04-20_152400.jpg", date: "20.04.2012 · 15:24", caption: "Innsbrucker Wahlplakat-Humor" },
+      { src: "2012-04-21_012042.jpg", date: "21.04.2012 · 01:20", caption: "Nachts durch die beleuchteten Gassen" },
+      { src: "2012-04-23_121623.jpg", date: "23.04.2012 · 12:16", caption: "Im Liegestuhl über dem Inntal" },
+      { src: "2012-04-23_122241.jpg", date: "23.04.2012 · 12:22", caption: "Gipfel-Schnappschuss im Schnee" },
+      { src: "2012-04-23_123514.jpg", date: "23.04.2012 · 12:35", caption: "Sonnenbrillen-Selfie auf dem Berg" },
+      { src: "2012-04-23_125709.jpg", date: "23.04.2012 · 12:57", caption: "Mit weitem Blick über die Alpen" },
+      { src: "2012-04-23_161150.jpg", date: "23.04.2012 · 16:11", caption: "Nachmittagssonne direkt am Inn" },
+      { src: "2012-04-23_222356.jpg", date: "23.04.2012 · 22:23", caption: "Zum Abschluss noch zwei Caipis" }
+    ];
+
+    // Sanfte Ken-Burns-Bewegungen (abwechselnd pro Foto)
+    const MOTION_PRESETS = [
+      { s0: 1.00, s1: 1.06, x0: 0.0,  x1: 0.0,  y0: 0.0,  y1: -1.2 },
+      { s0: 1.06, s1: 1.00, x0: 0.0,  x1: 0.0,  y0: -1.0, y1: 0.0  },
+      { s0: 1.04, s1: 1.06, x0: -1.4, x1: 1.4,  y0: 0.0,  y1: 0.0  },
+      { s0: 1.04, s1: 1.06, x0: 1.4,  x1: -1.4, y0: 0.0,  y1: 0.0  },
+      { s0: 1.01, s1: 1.07, x0: 0.0,  x1: 0.0,  y0: 1.2,  y1: -1.2 }
+    ];
+
+    const audio = document.getElementById("bgAudio");
+    let candidateIdx = 0;
+    let audioAvailable = true;
+    let audioUnlocked = false;
+    let wantPlay = false;
+    let totalDuration = DEFAULT_DURATION;
+    let isPlaying = false;
+    let silentClockTime = 0;
+    let lastRafTs = 0;
+    let rafStarted = false;
+    let showCaptions = true;
+    let isSeeking = false;
+    let chaptersBuilt = false;
+    let lastThumbIndex = -1;
+
+    // Status der beiden Überblendungs-Ebenen
+    const slotState = {
+      A: { index: -1, failed: false },
+      B: { index: -1, failed: false }
+    };
+    const preloadCache = new Set();
+
+    function getUnlockTime() {
+      let unlock = (window.KALENDER_CONFIG && window.KALENDER_CONFIG[DAY_NUMBER]?.unlock) || DEFAULT_UNLOCK;
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        if (saved[DAY_NUMBER]?.unlock) unlock = saved[DAY_NUMBER].unlock;
+      } catch (e) {}
+      return unlock;
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) sec = 0;
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    function getPerPhotoDuration() {
+      const span = Math.max(25, totalDuration - INTRO_DUR - OUTRO_DUR);
+      return span / PHOTOS.length;
+    }
+
+    function getCurrentTime() {
+      if (audioAvailable && audioUnlocked && audio.readyState >= 1 && !isNaN(audio.currentTime)) {
+        return Math.min(totalDuration, Math.max(0, audio.currentTime));
+      }
+      return Math.min(totalDuration, Math.max(0, silentClockTime));
+    }
+
+    function setCurrentTime(t) {
+      const clamped = Math.min(totalDuration, Math.max(0, t));
+      silentClockTime = clamped;
+      if (audioAvailable) {
+        try {
+          if (audio.readyState >= 1) {
+            audio.currentTime = clamped;
+          }
+        } catch (e) {}
+      }
+      renderAt(clamped);
+    }
+
+    function preloadAround(idx) {
+      for (let offset = -1; offset <= 3; offset++) {
+        const k = idx + offset;
+        if (k >= 0 && k < PHOTOS.length) {
+          const url = encodeURI(PHOTOS[k].src);
+          if (!preloadCache.has(url)) {
+            preloadCache.add(url);
+            const img = new Image();
+            img.src = url;
+          }
+        }
+      }
+    }
+
+    function setupAudio() {
+      audio.volume = 0.9;
+      audio.src = encodeURI(AUDIO_CANDIDATES[candidateIdx]);
+
+      audio.addEventListener("loadedmetadata", () => {
+        if (isFinite(audio.duration) && audio.duration > 20) {
+          totalDuration = audio.duration;
+          document.getElementById("durTime").textContent = formatTime(totalDuration);
+        }
+        if (silentClockTime > 0 && silentClockTime < totalDuration) {
+          try {
+            audio.currentTime = silentClockTime;
+          } catch (e) {}
+        }
+      });
+
+      audio.addEventListener("play", () => {
+        audioUnlocked = true;
+        isPlaying = true;
+        updatePlayUI();
+      });
+
+      audio.addEventListener("pause", () => {
+        if (!audio.ended) {
+          isPlaying = false;
+          updatePlayUI();
+        }
+      });
+
+      audio.addEventListener("ended", () => {
+        isPlaying = false;
+        wantPlay = false;
+        silentClockTime = totalDuration;
+        renderAt(totalDuration);
+        updatePlayUI();
+      });
+
+      audio.addEventListener("error", () => {
+        candidateIdx++;
+        if (candidateIdx < AUDIO_CANDIDATES.length) {
+          audio.src = encodeURI(AUDIO_CANDIDATES[candidateIdx]);
+          audio.load();
+          if (wantPlay) {
+            audio.play().then(() => {
+              audioUnlocked = true;
+              isPlaying = true;
+              updatePlayUI();
+            }).catch(() => {});
+          }
+        } else {
+          audioAvailable = false;
+          document.getElementById("audioWarn").style.display = "block";
+          document.getElementById("songLabel").textContent = "🔇 Lautloser Modus (MP3 fehlt noch)";
+          if (wantPlay) {
+            isPlaying = true;
+            lastRafTs = performance.now();
+            updatePlayUI();
+          }
+        }
+      });
+    }
+
+    function updatePlayUI() {
+      const btn = document.getElementById("playPauseBtn");
+      const status = document.getElementById("playStatusText");
+      const center = document.getElementById("centerPlay");
+      const t = getCurrentTime();
+      const atEnd = t >= totalDuration - 0.15;
+
+      if (isPlaying) {
+        btn.textContent = "⏸ Pause";
+        status.textContent = audioAvailable ? "Läuft" : "Läuft (lautlos)";
+        center.classList.remove("show");
+      } else if (atEnd) {
+        btn.textContent = "↺ Nochmal";
+        status.textContent = "Fertig";
+        center.classList.remove("show");
+      } else {
+        btn.textContent = "▶ Abspielen";
+        status.textContent = "Pausiert";
+        center.classList.add("show");
+      }
+    }
+
+    function startPlayback() {
+      if (getCurrentTime() >= totalDuration - 0.2) {
+        setCurrentTime(0);
+      }
+      wantPlay = true;
+      isPlaying = true;
+      lastRafTs = performance.now();
+
+      if (audioAvailable) {
+        const p = audio.play();
+        if (p !== undefined) {
+          p.then(() => {
+            audioUnlocked = true;
+            updatePlayUI();
+          }).catch(() => {
+            // Browser blockiert Autoplay oder Datei lädt noch
+            isPlaying = !audioAvailable;
+            updatePlayUI();
+          });
+        }
+      }
+      updatePlayUI();
+    }
+
+    function pausePlayback() {
+      wantPlay = false;
+      isPlaying = false;
+      silentClockTime = getCurrentTime();
+      if (audioAvailable) {
+        audio.pause();
+      }
+      updatePlayUI();
+    }
+
+    function togglePlay(ev) {
+      if (ev) ev.stopPropagation();
+      if (isPlaying) {
+        pausePlayback();
+      } else {
+        startPlayback();
+      }
+    }
+
+    function handleStageClick(ev) {
+      if (ev.target.closest("button")) return;
+      togglePlay(ev);
+    }
+
+    function restartMontage(ev) {
+      if (ev) ev.stopPropagation();
+      setCurrentTime(0);
+      startPlayback();
+    }
+
+    function jumpScene(delta) {
+      const t = getCurrentTime();
+      const perPhoto = getPerPhotoDuration();
+      let idx;
+      if (t < INTRO_DUR) {
+        idx = delta > 0 ? 0 : -1;
+      } else if (t >= totalDuration - OUTRO_DUR) {
+        idx = delta < 0 ? PHOTOS.length - 1 : PHOTOS.length;
+      } else {
+        idx = Math.floor((t - INTRO_DUR) / perPhoto) + delta;
+      }
+
+      if (idx < 0) {
+        setCurrentTime(0);
+      } else if (idx >= PHOTOS.length) {
+        setCurrentTime(totalDuration - OUTRO_DUR + 0.2);
+      } else {
+        setCurrentTime(INTRO_DUR + idx * perPhoto + 0.05);
+      }
+    }
+
+    function jumpToPhoto(idx) {
+      const perPhoto = getPerPhotoDuration();
+      setCurrentTime(INTRO_DUR + idx * perPhoto + 0.05);
+      if (!isPlaying) startPlayback();
+    }
+
+    function toggleCaptions() {
+      showCaptions = !showCaptions;
+      document.getElementById("captionBtn").classList.toggle("active", showCaptions);
+      document.getElementById("captionOverlay").classList.toggle("hidden", !showCaptions);
+    }
+
+    function toggleMute() {
+      audio.muted = !audio.muted;
+      const btn = document.getElementById("muteBtn");
+      btn.textContent = audio.muted ? "🔇" : "🔊";
+      btn.classList.toggle("active", audio.muted);
+    }
+
+    function toggleFullscreen() {
+      const shell = document.getElementById("cinemaShell");
+      if (document.fullscreenElement === shell) {
+        document.exitFullscreen().catch(() => {});
+        return;
+      }
+      if (shell.classList.contains("pseudo-fs")) {
+        shell.classList.remove("pseudo-fs");
+        document.getElementById("fsBtn").textContent = "⛶";
+        return;
+      }
+      if (shell.requestFullscreen) {
+        shell.requestFullscreen().catch(() => {
+          shell.classList.add("pseudo-fs");
+          document.getElementById("fsBtn").textContent = "✕";
+        });
+      } else {
+        shell.classList.add("pseudo-fs");
+        document.getElementById("fsBtn").textContent = "✕";
+      }
+    }
+
+    document.addEventListener("fullscreenchange", () => {
+      const fs = Boolean(document.fullscreenElement);
+      document.getElementById("fsBtn").textContent = fs ? "✕" : "⛶";
+    });
+
+    function assignSlot(slotKey, photoIdx) {
+      const state = slotState[slotKey];
+      if (state.index === photoIdx) return;
+      state.index = photoIdx;
+      state.failed = false;
+
+      const fg = document.getElementById("fg" + slotKey);
+      const bg = document.getElementById("bg" + slotKey);
+      const miss = document.getElementById("miss" + slotKey);
+
+      if (photoIdx < 0 || photoIdx >= PHOTOS.length) {
+        fg.style.display = "none";
+        bg.style.display = "none";
+        miss.style.display = "none";
+        return;
+      }
+
+      const item = PHOTOS[photoIdx];
+      const url = encodeURI(item.src);
+      fg.style.display = "block";
+      bg.style.display = "block";
+      miss.style.display = "none";
+
+      fg.onerror = () => {
+        state.failed = true;
+        fg.style.display = "none";
+        bg.style.display = "none";
+        miss.innerHTML = `Foto noch nicht im Ordner gefunden:<code>${item.src}</code>`;
+        miss.style.display = "flex";
+      };
+      bg.onerror = () => {
+        bg.style.display = "none";
+      };
+
+      fg.src = url;
+      bg.src = url;
+    }
+
+    function applyMotion(slotKey, photoIdx, progress) {
+      const p = Math.max(0, Math.min(1, progress));
+      const m = MOTION_PRESETS[photoIdx % MOTION_PRESETS.length];
+      const s = m.s0 + (m.s1 - m.s0) * p;
+      const x = m.x0 + (m.x1 - m.x0) * p;
+      const y = m.y0 + (m.y1 - m.y0) * p;
+
+      const fg = document.getElementById("fg" + slotKey);
+      const bg = document.getElementById("bg" + slotKey);
+      fg.style.transform = `translate3d(${x.toFixed(2)}%, ${y.toFixed(2)}%, 0) scale(${s.toFixed(4)})`;
+      bg.style.transform = `translate3d(${(-x * 0.8).toFixed(2)}%, ${(-y * 0.8).toFixed(2)}%, 0) scale(${(s + 0.12).toFixed(4)})`;
+    }
+
+    function updateActiveThumb(idx) {
+      if (idx === lastThumbIndex) return;
+      lastThumbIndex = idx;
+      document.querySelectorAll(".thumb-btn").forEach((el, i) => {
+        el.classList.toggle("current", i === idx);
+      });
+    }
+
+    function easeInOut(v) {
+      const t = Math.max(0, Math.min(1, v));
+      return t * t * (3 - 2 * t);
+    }
+
+    function renderAt(t) {
+      const perPhoto = getPerPhotoDuration();
+      const outroStart = totalDuration - OUTRO_DUR;
+
+      // Timeline-Anzeige
+      const pct = Math.max(0, Math.min(100, (t / totalDuration) * 100));
+      document.getElementById("seekFill").style.width = pct.toFixed(2) + "%";
+      document.getElementById("seekThumb").style.left = pct.toFixed(2) + "%";
+      document.getElementById("curTime").textContent = formatTime(t);
+      document.getElementById("durTime").textContent = formatTime(totalDuration);
+
+      const layerA = document.getElementById("layerA");
+      const layerB = document.getElementById("layerB");
+      const introCard = document.getElementById("introCard");
+      const introLine = document.getElementById("introLine");
+      const outroCard = document.getElementById("outroCard");
+      const outroLine = document.getElementById("outroLine");
+      const capOverlay = document.getElementById("captionOverlay");
+      const capTime = document.getElementById("capTime");
+      const capText = document.getElementById("capText");
+      const counter = document.getElementById("stageCounter");
+
+      // 1. Intro-Phase
+      if (t < INTRO_DUR) {
+        const lineScale = easeInOut(Math.min(1, t / 1.8));
+        introLine.style.transform = `scaleX(${lineScale.toFixed(3)})`;
+        introLine.style.opacity = lineScale.toFixed(3);
+
+        // Sanftes Ausblenden ab 4.8s direkt auf Foto 1
+        const introFade = t < INTRO_DUR - FADE_DUR ? 1 : 1 - easeInOut((t - (INTRO_DUR - FADE_DUR)) / FADE_DUR);
+        introCard.style.opacity = introFade.toFixed(3);
+        introCard.style.pointerEvents = introFade > 0.2 ? "auto" : "none";
+        outroCard.style.opacity = "0";
+        outroCard.style.pointerEvents = "none";
+
+        assignSlot("A", 0);
+        applyMotion("A", 0, 0);
+        layerA.style.opacity = (1 - introFade).toFixed(3);
+        layerB.style.opacity = "0";
+
+        capOverlay.style.visibility = "hidden";
+        counter.textContent = "Intro";
+        updateActiveThumb(-1);
+        preloadAround(0);
+        return;
+      }
+
+      // 2. Outro-Phase
+      if (t >= outroStart) {
+        const local = t - outroStart;
+        const outroFade = easeInOut(Math.min(1, local / FADE_DUR));
+        const lineScale = easeInOut(Math.min(1, local / 1.8));
+        outroLine.style.transform = `scaleX(${lineScale.toFixed(3)})`;
+        outroLine.style.opacity = lineScale.toFixed(3);
+        outroCard.style.opacity = outroFade.toFixed(3);
+        outroCard.style.pointerEvents = outroFade > 0.4 ? "auto" : "none";
+        introCard.style.opacity = "0";
+        introCard.style.pointerEvents = "none";
+
+        const lastIdx = PHOTOS.length - 1;
+        const lastKey = lastIdx % 2 === 0 ? "A" : "B";
+        const otherKey = lastKey === "A" ? "B" : "A";
+        assignSlot(lastKey, lastIdx);
+        applyMotion(lastKey, lastIdx, 1);
+        document.getElementById("layer" + lastKey).style.opacity = (1 - outroFade).toFixed(3);
+        document.getElementById("layer" + otherKey).style.opacity = "0";
+
+        capOverlay.style.visibility = "hidden";
+        counter.textContent = "Ende";
+        updateActiveThumb(-1);
+        return;
+      }
+
+      // 3. Foto-Montage
+      introCard.style.opacity = "0";
+      introCard.style.pointerEvents = "none";
+      outroCard.style.opacity = "0";
+      outroCard.style.pointerEvents = "none";
+
+      const elapsed = t - INTRO_DUR;
+      const idx = Math.min(PHOTOS.length - 1, Math.max(0, Math.floor(elapsed / perPhoto)));
+      const local = elapsed - idx * perPhoto;
+      const progress = local / perPhoto;
+
+      const curKey = idx % 2 === 0 ? "A" : "B";
+      const nextKey = curKey === "A" ? "B" : "A";
+      const curEl = document.getElementById("layer" + curKey);
+      const nextEl = document.getElementById("layer" + nextKey);
+
+      assignSlot(curKey, idx);
+      applyMotion(curKey, idx, progress);
+      preloadAround(idx);
+
+      const fadeStart = perPhoto - FADE_DUR;
+      if (idx < PHOTOS.length - 1 && local > fadeStart) {
+        const blend = easeInOut((local - fadeStart) / FADE_DUR);
+        assignSlot(nextKey, idx + 1);
+        applyMotion(nextKey, idx + 1, 0);
+        curEl.style.opacity = (1 - blend).toFixed(3);
+        nextEl.style.opacity = blend.toFixed(3);
+        curEl.style.zIndex = "2";
+        nextEl.style.zIndex = "3";
+      } else {
+        curEl.style.opacity = "1";
+        nextEl.style.opacity = "0";
+        curEl.style.zIndex = "3";
+        nextEl.style.zIndex = "2";
+      }
+
+      const item = PHOTOS[idx];
+      capOverlay.style.visibility = "visible";
+      capTime.textContent = item.date;
+      capText.textContent = item.caption;
+      counter.textContent = `${idx + 1} / ${PHOTOS.length}`;
+      updateActiveThumb(idx);
+    }
+
+    function startRafLoop() {
+      if (rafStarted) return;
+      rafStarted = true;
+      lastRafTs = performance.now();
+
+      function tick(now) {
+        const dt = Math.min(0.1, (now - lastRafTs) / 1000);
+        lastRafTs = now;
+
+        if (isPlaying && !isSeeking) {
+          if (!audioAvailable || audio.paused) {
+            silentClockTime += dt;
+            if (silentClockTime >= totalDuration) {
+              silentClockTime = totalDuration;
+              isPlaying = false;
+              wantPlay = false;
+              updatePlayUI();
+            }
+          } else {
+            silentClockTime = audio.currentTime;
+          }
+          renderAt(getCurrentTime());
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function bindSeekBar() {
+      const track = document.getElementById("seekTrack");
+
+      function seekFromEvent(clientX) {
+        const rect = track.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        setCurrentTime(ratio * totalDuration);
+      }
+
+      track.addEventListener("pointerdown", (e) => {
+        isSeeking = true;
+        track.setPointerCapture(e.pointerId);
+        seekFromEvent(e.clientX);
+      });
+      track.addEventListener("pointermove", (e) => {
+        if (!isSeeking) return;
+        seekFromEvent(e.clientX);
+      });
+      track.addEventListener("pointerup", (e) => {
+        if (!isSeeking) return;
+        isSeeking = false;
+        seekFromEvent(e.clientX);
+      });
+      track.addEventListener("pointercancel", () => {
+        isSeeking = false;
+      });
+    }
+
+    function buildChapters() {
+      if (chaptersBuilt) return;
+      chaptersBuilt = true;
+      const grid = document.getElementById("chaptersGrid");
+      grid.innerHTML = "";
+      PHOTOS.forEach((item, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "thumb-btn";
+        btn.title = `${item.date} - ${item.caption}`;
+        btn.onclick = () => jumpToPhoto(i);
+
+        const img = document.createElement("img");
+        img.src = encodeURI(item.src);
+        img.alt = item.caption;
+        img.loading = "lazy";
+        img.onerror = () => {
+          img.style.opacity = "0.18";
+        };
+        btn.appendChild(img);
+
+        const num = document.createElement("span");
+        num.className = "thumb-num";
+        num.textContent = i + 1;
+        btn.appendChild(num);
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleChapters() {
+      const grid = document.getElementById("chaptersGrid");
+      const hint = document.getElementById("chaptersHint");
+      const arrow = document.getElementById("chaptersArrow");
+      const open = grid.classList.toggle("open");
+      hint.classList.toggle("open", open);
+      arrow.textContent = open ? "▲" : "▼";
+      if (open) buildChapters();
+    }
+
+    function showContent(autoplay) {
+      document.getElementById("doorStage").style.display = "none";
+      document.getElementById("content").classList.add("visible");
+      bindSeekBar();
+      renderAt(0);
+      startRafLoop();
+      if (autoplay) {
+        startPlayback();
+      } else {
+        updatePlayUI();
+      }
+    }
+
+    function openDoor() {
+      // Audio synchron im Klick-Handler entsperren, damit Mobilbrowser den Ton abspielen
+      wantPlay = true;
+      if (audioAvailable) {
+        audioUnlocked = true;
+        audio.play().then(() => {
+          isPlaying = true;
+          updatePlayUI();
+        }).catch(() => {
+          if (audioAvailable) {
+            isPlaying = false;
+          } else {
+            isPlaying = true;
+          }
+          updatePlayUI();
+        });
+      } else {
+        isPlaying = true;
+      }
+
+      const card = document.getElementById("doorCard");
+      const stage = document.getElementById("doorStage");
+      card.classList.add("opened");
+      setTimeout(() => {
+        stage.style.display = "none";
+        showContent(false);
+        updatePlayUI();
+      }, 600);
+    }
+
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const isPreview = params.get("vorschau") === "1";
+      const fromKalender = params.get("from") === "kalender";
+      const unlockStr = getUnlockTime();
+      const unlockDate = new Date(unlockStr);
+
+      if (!isPreview && new Date() < unlockDate) {
+        const formatted = unlockDate.toLocaleString("de-DE", {
+          day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
+        }) + " Uhr";
+        document.getElementById("lockText").textContent =
+          `Ah ah ah! Dieses Türchen öffnet sich erst am ${formatted}.`;
+        document.getElementById("lockFrame").src =
+          `https://www.youtube-nocookie.com/embed/${LOCK_VIDEO_ID}?rel=0`;
+        document.getElementById("lockCard").style.display = "block";
+        return;
+      }
+
+      setupAudio();
+
+      if (fromKalender && !ALWAYS_SHOW_DOOR) {
+        showContent(true);
+      } else {
+        document.getElementById("doorStage").style.display = "block";
+      }
+    })();
+  </script>
+</body>
+</html>
