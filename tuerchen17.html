@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>17. Dezember - Matze forever</title>
+  <script src="config.js"></script>
+  <style>
+    :root {
+      --bg-1: #130b24;
+      --card: rgba(24, 15, 43, 0.92);
+      --gold: #f5c96b;
+      --gold-soft: rgba(245, 201, 107, 0.35);
+      --pink: #ff5d8f;
+      --sbahn-green: #006f35;
+      --text: #f7f3ff;
+      --muted: #cbbfe6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #311954 0%, var(--bg-1) 70%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px 44px;
+      overflow-x: hidden;
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(2px 2px at 70% 20%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(3px 3px at 40% 80%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(2px 2px at 85% 65%, rgba(255,255,255,0.55), transparent);
+      background-size: 260px 260px;
+      animation: snowMove 18s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes snowMove {
+      from { transform: translateY(-20px); }
+      to { transform: translateY(240px); }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .back-bar {
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--gold-soft);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .lock-card {
+      border-radius: 22px;
+      background: linear-gradient(145deg, #2d184d, #190d30);
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    .door-stage {
+      perspective: 1200px;
+      margin: 8px auto;
+    }
+
+    .door-card {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #2d184d, #190d30);
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 25px var(--gold-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      transform-origin: left center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .door-card.opened {
+      transform: rotateY(-105deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .star-badge {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe29a 0%, var(--gold) 70%, #c89228 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(245, 201, 107, 0.6);
+      margin-bottom: 16px;
+      font-size: 34px;
+    }
+
+    .door-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .door-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .content {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.7s ease forwards;
+    }
+
+    .content.visible {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-box {
+      background: var(--card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Stop-Motion Knet-Animation */
+    .stage-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sbahn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--sbahn-green);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .knete-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0e081a;
+      border: 1px solid rgba(245, 201, 107, 0.28);
+      cursor: pointer;
+    }
+
+    .knete-frame {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.65s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .knete-frame.active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .knete-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: center center;
+    }
+
+    /* Sanftes S-Bahn-Ruckeln im Stop-Motion-Stil */
+    .knete-frame.active.motion-ride img {
+      animation: sbahnRide 4.4s steps(24, end) forwards;
+    }
+
+    .knete-frame.active.motion-cat img {
+      animation: sbahnCat 4.4s steps(24, end) forwards;
+    }
+
+    .knete-frame.active.motion-home img {
+      animation: homeArrival 4.4s ease-out forwards;
+    }
+
+    .knete-stage.paused .knete-frame img {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes sbahnRide {
+      0% { transform: scale(1.03) translate(0px, 0px); }
+      20% { transform: scale(1.05) translate(-2px, 1.5px); }
+      40% { transform: scale(1.07) translate(1.5px, -1px); }
+      60% { transform: scale(1.09) translate(-1.5px, 1px); }
+      80% { transform: scale(1.11) translate(1.5px, 0.5px); }
+      100% { transform: scale(1.12) translate(0px, 0px); }
+    }
+
+    @keyframes sbahnCat {
+      0% { transform: scale(1.04) translate(0px, 0px); }
+      25% { transform: scale(1.07) translate(1.5px, -1.5px); }
+      50% { transform: scale(1.10) translate(-1.5px, 1px); }
+      75% { transform: scale(1.13) translate(1px, -1px); }
+      100% { transform: scale(1.15) translate(0px, 2px); }
+    }
+
+    @keyframes homeArrival {
+      0% { transform: scale(1.12) translateY(3px); }
+      100% { transform: scale(1.02) translateY(0px); }
+    }
+
+    .progress-track {
+      height: 4px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--pink));
+      transition: width 0.25s linear;
+    }
+
+    .caption-bar {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--gold);
+      font-weight: 600;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.35;
+    }
+
+    .controls {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      background: var(--pink);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-small {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-small.accent {
+      background: linear-gradient(135deg, #ff5d8f, #b53874);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    /* Textfenster */
+    .message-title {
+      color: var(--gold);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .message-text {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .message-text p + p {
+      margin-top: 12px;
+    }
+
+    .matze-sig {
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+
+    /* Foto-Slideshow */
+    .slideshow-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .slideshow-title {
+      color: var(--gold);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .slide-counter {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .slideshow-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #10091f;
+      border: 1px solid rgba(245, 201, 107, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+    }
+
+    .slideshow-viewport img {
+      max-width: 100%;
+      max-height: 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.35s ease;
+    }
+
+    .slide-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 201, 107, 0.45);
+      background: rgba(19, 11, 36, 0.72);
+      color: var(--gold);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+
+    .slide-arrow.prev { left: 8px; }
+    .slide-arrow.next { right: 8px; }
+
+    .slide-caption {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      min-height: 20px;
+    }
+
+    .slide-dots {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .missing-box {
+      padding: 18px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .missing-box code {
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0d0818;
+      border: 1px solid var(--gold-soft);
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .yt-btn {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #ff0033;
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow"></div>
+
+  <div class="wrapper">
+    <div class="back-bar">
+      <a class="back-btn" href="index.html">← Zurück zum Kalender</a>
+    </div>
+
+    <div class="lock-card" id="lockCard" style="display:none;">
+      <div class="star-badge" style="margin: 0 auto 14px;">🔒</div>
+      <div class="door-title">17. Dezember</div>
+      <div class="door-sub" id="lockText">Noch etwas Geduld...</div>
+      <div class="video-wrap" style="margin-top:16px;">
+        <iframe
+          id="lockFrame"
+          src=""
+          title="Ah ah ah - You didn't say the magic word"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <a class="yt-btn" href="https://youtu.be/ALxrbSNFfxQ" target="_blank" rel="noopener noreferrer">
+        ▶ Clip in YouTube öffnen
+      </a>
+    </div>
+
+    <div class="door-stage" id="doorStage" style="display:none;">
+      <div class="door-card" id="doorCard" onclick="openDoor()">
+        <div class="star-badge">🐾❤️</div>
+        <div class="door-title">17. Dezember</div>
+        <div class="door-sub">Tippe zum Öffnen</div>
+      </div>
+    </div>
+
+    <div class="content" id="content">
+      <!-- 1. Stop-Motion-Knet-Animation (Berliner S-Bahn) -->
+      <div class="card-box">
+        <div class="stage-label">
+          <span class="sbahn-pill">S Berlin</span>
+          <span>Mini-Knet-Animation</span>
+        </div>
+
+        <div class="knete-stage" id="kneteStage" onclick="nextKneteScene()"></div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="kneteProgress"></div>
+        </div>
+
+        <div class="caption-bar" id="kneteCaption">Hinfahrt mit dem leeren Katzenkorb...</div>
+
+        <div class="controls">
+          <div class="dots" id="kneteDots"></div>
+          <div class="btn-row">
+            <button class="btn-small" id="pauseBtn" onclick="togglePause()">Pause</button>
+            <button class="btn-small accent" onclick="restartKnete()">Nochmal ansehen</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Textfenster -->
+      <div class="card-box">
+        <div class="message-title">Unser erstes Kind 🐾</div>
+        <div class="message-text">
+          <p>Unser erstes Kind, 4 Pfoten, rotes Fell und unfassbar viel Attitüde.</p>
+          <p>Wir wollten einfach nur mal schauen gehen, mit Katzenkorb in den Öffentlichen und sind mit ihr nach Hause gekommen.</p>
+          <p class="matze-sig">Matze forever. ❤️</p>
+        </div>
+      </div>
+
+      <!-- 3. Foto-Slideshow -->
+      <div class="card-box">
+        <div class="slideshow-head">
+          <div class="slideshow-title">Unsere Bilder &amp; Szenen</div>
+          <div class="slide-counter" id="slideCounter">1 / 3</div>
+        </div>
+
+        <div class="slideshow-viewport" id="slideViewport">
+          <button class="slide-arrow prev" onclick="stepSlide(-1)" aria-label="Vorheriges Bild">‹</button>
+          <div id="slideHolder" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;"></div>
+          <button class="slide-arrow next" onclick="stepSlide(1)" aria-label="Nächstes Bild">›</button>
+        </div>
+
+        <div class="slide-caption" id="slideCaption"></div>
+        <div class="slide-dots" id="slideDots"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DAY_NUMBER = 17;
+    const DEFAULT_UNLOCK = "2026-12-17T10:00";
+    const STORAGE_KEY = "adventskalender_overrides_2026";
+    const LOCK_VIDEO_ID = "ALxrbSNFfxQ";
+
+    // 1. Dateien für die Knetfiguren-Animation (einfach hier anpassen, falls .png statt .jpg)
+    const KNETE_SCENES = [
+      {
+        src: "knete1.jpg",
+        motion: "motion-ride",
+        caption: "Hinfahrt in der Berliner S-Bahn: Wir wollten doch nur mal schauen gehen..."
+      },
+      {
+        src: "knete2.jpg",
+        motion: "motion-cat",
+        caption: "Rückfahrt: Ein Korb voller rotem Fell und unfassbar viel Attitüde!"
+      },
+      {
+        src: "knete3.jpg",
+        motion: "motion-home",
+        caption: "Zuhause angekommen: Die neue Chefin zieht ein. Matze forever. ❤️"
+      }
+    ];
+
+    // 2. Bilder für die Slideshow unten (beliebig erweiterbar!)
+    // Tipp: Füge hier einfach weitere Dateien wie "foto1.jpg", "foto2.jpg" hinzu.
+    const SLIDESHOW_PHOTOS = [
+      { src: "knete1.jpg", caption: "Mit leerem Katzenkorb unterwegs" },
+      { src: "knete2.jpg", caption: "Voller Attitüde auf der Heimfahrt" },
+      { src: "knete3.jpg", caption: "Unser erstes Kind zieht ein" }
+    ];
+
+    const SCENE_DURATION = 4400;
+    let currentKnete = 0;
+    let paused = false;
+    let kneteTimer = null;
+    let currentSlide = 0;
+    let touchStartX = 0;
+
+    function getUnlockTime() {
+      let unlock = (window.KALENDER_CONFIG && window.KALENDER_CONFIG[DAY_NUMBER]?.unlock) || DEFAULT_UNLOCK;
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        if (saved[DAY_NUMBER]?.unlock) unlock = saved[DAY_NUMBER].unlock;
+      } catch (e) {}
+      return unlock;
+    }
+
+    // Knet-Animation aufbauen
+    function buildKneteStage() {
+      const stage = document.getElementById("kneteStage");
+      const dotsWrap = document.getElementById("kneteDots");
+      stage.innerHTML = "";
+      dotsWrap.innerHTML = "";
+
+      KNETE_SCENES.forEach((scene, i) => {
+        const frame = document.createElement("div");
+        frame.className = `knete-frame ${scene.motion}${i === 0 ? " active" : ""}`;
+
+        const img = document.createElement("img");
+        img.src = scene.src;
+        img.alt = scene.caption;
+        img.addEventListener("error", () => {
+          frame.innerHTML = `<div class="missing-box">Bild <code>${scene.src}</code> noch nicht im Ordner gefunden.<br>Lade es auf GitHub neben <code>tuerchen17.html</code> hoch.</div>`;
+        });
+        frame.appendChild(img);
+        stage.appendChild(frame);
+
+        const dot = document.createElement("button");
+        dot.className = "dot" + (i === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `Szene ${i + 1}`);
+        dot.addEventListener("click", () => goKneteScene(i));
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    function renderKneteScene(idx) {
+      currentKnete = idx;
+      const frames = document.querySelectorAll(".knete-frame");
+      frames.forEach((f, i) => {
+        f.classList.remove("active");
+        // Reflow erzwingen, damit die Kamerafahrt sauber neu startet
+        void f.offsetWidth;
+        if (i === idx) f.classList.add("active");
+      });
+
+      document.getElementById("kneteCaption").textContent = KNETE_SCENES[idx].caption;
+      document.querySelectorAll("#kneteDots .dot").forEach((d, i) => {
+        d.classList.toggle("active", i === idx);
+      });
+
+      const pct = ((idx + 1) / KNETE_SCENES.length) * 100;
+      document.getElementById("kneteProgress").style.width = pct + "%";
+    }
+
+    function startKneteLoop() {
+      clearInterval(kneteTimer);
+      kneteTimer = setInterval(() => {
+        if (!paused) {
+          renderKneteScene((currentKnete + 1) % KNETE_SCENES.length);
+        }
+      }, SCENE_DURATION);
+    }
+
+    function nextKneteScene() {
+      renderKneteScene((currentKnete + 1) % KNETE_SCENES.length);
+      startKneteLoop();
+    }
+
+    function goKneteScene(idx) {
+      renderKneteScene(idx);
+      startKneteLoop();
+    }
+
+    function togglePause() {
+      paused = !paused;
+      document.getElementById("pauseBtn").textContent = paused ? "Weiter" : "Pause";
+      document.getElementById("kneteStage").classList.toggle("paused", paused);
+    }
+
+    function restartKnete() {
+      paused = false;
+      document.getElementById("pauseBtn").textContent = "Pause";
+      document.getElementById("kneteStage").classList.remove("paused");
+      renderKneteScene(0);
+      startKneteLoop();
+    }
+
+    // Foto-Slideshow aufbauen
+    function buildSlideDots() {
+      const dots = document.getElementById("slideDots");
+      dots.innerHTML = "";
+      SLIDESHOW_PHOTOS.forEach((_, i) => {
+        const d = document.createElement("button");
+        d.className = "dot" + (i === 0 ? " active" : "");
+        d.setAttribute("aria-label", `Bild ${i + 1}`);
+        d.addEventListener("click", () => renderSlide(i));
+        dots.appendChild(d);
+      });
+    }
+
+    function renderSlide(idx) {
+      currentSlide = (idx + SLIDESHOW_PHOTOS.length) % SLIDESHOW_PHOTOS.length;
+      const item = SLIDESHOW_PHOTOS[currentSlide];
+      const holder = document.getElementById("slideHolder");
+      holder.innerHTML = "";
+
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.caption || `Foto ${currentSlide + 1}`;
+      img.addEventListener("error", () => {
+        holder.innerHTML = `<div class="missing-box">Foto <code>${item.src}</code> noch nicht im Ordner gefunden.</div>`;
+      });
+      holder.appendChild(img);
+
+      document.getElementById("slideCounter").textContent = `${currentSlide + 1} / ${SLIDESHOW_PHOTOS.length}`;
+      document.getElementById("slideCaption").textContent = item.caption || "";
+      document.querySelectorAll("#slideDots .dot").forEach((d, i) => {
+        d.classList.toggle("active", i === currentSlide);
+      });
+    }
+
+    function stepSlide(delta) {
+      renderSlide(currentSlide + delta);
+    }
+
+    function bindSwipe() {
+      const vp = document.getElementById("slideViewport");
+      vp.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      vp.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 40) {
+          stepSlide(diff < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
+
+    function showContentDirectly() {
+      document.getElementById("doorStage").style.display = "none";
+      document.getElementById("content").classList.add("visible");
+      buildKneteStage();
+      renderKneteScene(0);
+      startKneteLoop();
+      buildSlideDots();
+      renderSlide(0);
+      bindSwipe();
+    }
+
+    function openDoor() {
+      const card = document.getElementById("doorCard");
+      const stage = document.getElementById("doorStage");
+      card.classList.add("opened");
+      setTimeout(() => {
+        stage.style.display = "none";
+        showContentDirectly();
+      }, 650);
+    }
+
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const isPreview = params.get("vorschau") === "1";
+      const fromKalender = params.get("from") === "kalender";
+      const unlockStr = getUnlockTime();
+      const unlockDate = new Date(unlockStr);
+
+      if (!isPreview && new Date() < unlockDate) {
+        const formatted = unlockDate.toLocaleString("de-DE", {
+          day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
+        }) + " Uhr";
+        document.getElementById("lockText").textContent =
+          `Ah ah ah! Dieses Türchen öffnet sich erst am ${formatted}.`;
+        document.getElementById("lockFrame").src =
+          `https://www.youtube-nocookie.com/embed/${LOCK_VIDEO_ID}?rel=0`;
+        document.getElementById("lockCard").style.display = "block";
+        return;
+      }
+
+      if (fromKalender) {
+        showContentDirectly();
+      } else {
+        document.getElementById("doorStage").style.display = "block";
+      }
+    })();
+  </script>
+</body>
+</html>
